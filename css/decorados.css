@@ -48,7 +48,9 @@
 
 /* ── Moderna: pared lisa, roble claro y libros de colores ─── */
 [data-decorado="moderna"] { --madera: #ebe5da; --alto-cornisa: 44px; --dentro: calc(var(--borde) + var(--pilar)); }
+[data-decorado="moderna"] .cornisa { background: none; pointer-events: none; }
 [data-decorado="moderna"] .cornisa::after { display: none; }
+[data-decorado="moderna"] .salon { margin-top: calc(var(--alto-cornisa) * -1); padding-top: var(--alto-cornisa); }
 [data-decorado="moderna"] .salon::before { background: radial-gradient(ellipse 40% 90% at 50% 56%, rgb(255 222 150 / calc(.1 + .5 * var(--llama))), transparent 78%); }
 [data-decorado="moderna"] .salon::after { display: none; }
 [data-decorado="moderna"] .mueble { margin-inline: calc(var(--borde) + var(--pilar) * .72); background: #f6f2ea; border: solid var(--negro); border-width: 6px 6px 0; box-shadow: 0 24px 40px -18px rgb(20 11 12 / .35); }
