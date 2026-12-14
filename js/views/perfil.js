@@ -140,7 +140,7 @@ function latest() {
   const all = store.reads().filter((r) => r.review || r.band || r.quote);
   if (!all.length) return '';
   return `<section class="yo-resenas" aria-labelledby="resenas-titulo">
-    <div class="yo-cabeza"><h2 id="resenas-titulo">Lo último que has escrito</h2><a class="enlace" href="#/resenas">${all.length > 3 ? `Leer las ${num(all.length)}` : 'Ir a tus reseñas'}</a></div>
+    <div class="yo-cabeza"><h2 id="resenas-titulo">Lo último que has escrito</h2><a class="enlace" href="#/resenas">${all.length > 3 ? `Leer todas` : 'Ir a tus reseñas'}</a></div>
     <ul>${all.slice(0, 3).map((r) => {
     const b = store.book(r.bookId);
     return `<li><a href="#/libro/${b.id}" aria-label="${esc(b.title)}">${cover(b)}</a><div><h3>${esc(b.title)}</h3>${r.rating ? rating(r.rating, { size: 17 }) : ''}${r.band ? `<p class="yo-faja">${esc(r.band)}</p>` : ''}${r.review || r.quote ? `<p class="yo-trozo">${esc(r.review || `«${r.quote}»`)}</p>` : ''}</div></li>`;
