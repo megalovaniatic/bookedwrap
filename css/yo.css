@@ -1,0 +1,186 @@
+/* ══ El perfil ═══════════════════════════════════════════════
+   Arriba, quién eres sobre un muro hecho con tus portadas. Debajo, tres pestañas: resumen, nivel y ajustes. */
+.yo { position: relative; isolation: isolate; overflow: hidden; background: #c8052a; color: var(--nieve); }
+.yo-muro { position: absolute; inset: 0; z-index: -2; overflow: hidden; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.25); }
+.yo-muro-filas { position: absolute; left: 50%; top: 50%; display: grid; gap: 14px; translate: -50% -50%; rotate: -7deg; }
+.yo-muro-filas > div { display: flex; gap: 14px; }
+.yo-muro-filas > div:nth-child(2) { translate: -76px 0; }
+.yo-muro .portada { width: 152px; aspect-ratio: .66; flex: none; }
+.yo-muro-vacio { left: auto; width: 38%; background-size: 720px auto; filter: none; mix-blend-mode: normal; }
+.yo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(20 11 12 / .95), rgb(20 11 12 / .84) 40%, rgb(20 11 12 / .1) 72%, transparent), linear-gradient(transparent 58%, rgb(20 11 12 / .94) 86%); }
+.yo-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 3.6vw, 64px); align-items: center; padding: clamp(34px, 4vw, 64px) var(--margen) clamp(28px, 3vw, 46px); }
+.yo-retrato { width: clamp(190px, 18vw, 280px); padding: 7px 7px 0; background: var(--nieve); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+.yo h1 { font-size: clamp(56px, 8vw, 132px); line-height: .94; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.yo h1.yo-largo { font-size: clamp(38px, 5vw, 80px); line-height: 1; }
+.yo-firma { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: clamp(20px, 2.4vw, 34px); font-size: clamp(18px, 1.5vw, 22px); }
+.yo-firma a { padding: 4px 16px 6px; border-radius: 99px; background: var(--rojo); font-size: 17px; text-decoration: none; transition: background-color .25s, color .25s; }
+.yo-firma a:hover { background: var(--nieve); color: var(--negro); }
+.yo-firma b { font-weight: 600; }
+.yo-bio { margin-top: 16px; max-width: 38ch; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; overflow-wrap: anywhere; }
+.yo .acciones { margin-top: 22px; }
+.yo-entrar { background: transparent; box-shadow: inset 0 0 0 2px var(--nieve); }
+.yo :focus-visible { outline-color: var(--nieve); }
+.yo-base { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 0 var(--margen); }
+.yo-cifras { display: flex; gap: clamp(22px, 2.6vw, 46px); padding-bottom: 15px; }
+.yo-cifras > div { display: flex; align-items: baseline; gap: 8px; flex-direction: row-reverse; }
+.yo-cifras dd { font-size: clamp(30px, 2.7vw, 44px); line-height: 1; letter-spacing: -.045em; }
+.yo-cifras dt { font-size: 18px; }
+.yo-pestanas { display: flex; gap: clamp(20px, 2.4vw, 40px); }
+.yo-pestanas a { padding: 10px 0 14px; border-bottom: 5px solid transparent; font-size: clamp(19px, 1.5vw, 23px); font-weight: 500; text-decoration: none; transition: border-color .25s; }
+.yo-pestanas a:hover { border-color: rgb(255 253 248 / .5); }
+.yo-pestanas a[aria-current] { border-color: var(--rojo); font-weight: 700; }
+
+.yo-hoja { padding: clamp(34px, 4vw, 64px) var(--margen); }
+.yo-hoja:empty { display: none; }
+.yo-panel h2 { font-size: clamp(28px, 2.7vw, 42px); }
+.yo-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 22px; }
+.yo-avance { position: relative; height: 10px; border-radius: 9px; background: rgb(255 253 248 / .2); overflow: hidden; }
+.yo-avance::after { content: ''; position: absolute; inset: 0; width: calc(var(--parte) * 100%); border-radius: 9px; background: var(--rojo); }
+
+/* ── Favoritos y lo que lees ahora ───────────────────────── */
+.yo-primera { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 60px); align-items: stretch; }
+.yo-favoritos ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 24px); }
+.yo-favoritos .portada { aspect-ratio: .66; box-shadow: 0 18px 26px -14px rgb(20 11 12 / .55); transition: translate .4s var(--rebote); }
+.yo-favoritos a { display: block; text-decoration: none; line-height: 1.25; }
+.yo-favoritos a:is(:hover, :focus-visible) .portada { translate: 0 -8px; }
+.yo-favoritos a > b { display: block; margin-top: 16px; font-weight: 600; }
+.yo-favoritos a > span:last-child { display: block; margin-top: 3px; font-size: 16px; color: var(--tinta); }
+.yo-hueco { display: grid; place-items: center; width: 100%; aspect-ratio: .66; background: var(--sombra); color: var(--tinta); transition: background-color .25s, color .25s; }
+.yo-hueco:hover:not([disabled]) { background: var(--negro); color: var(--nieve); }
+.yo-hueco[disabled] { cursor: default; }
+.yo-hueco .emblema { width: 30px; height: 30px; }
+.yo-apunte { margin-top: 16px; color: var(--tinta); }
+.yo-ahora { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; align-content: center; padding: clamp(22px, 1.9vw, 32px); background: var(--granate); color: var(--nieve); }
+.yo-ahora .portada { box-shadow: 0 18px 30px -10px rgb(20 2 6 / .8); }
+.yo-ahora h2 { font-size: 19px; letter-spacing: 0; line-height: 1.2; font-weight: 500; }
+.yo-ahora-titulo { margin-top: 8px; font-size: clamp(26px, 2.3vw, 36px); line-height: 1.06; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.yo-ahora-titulo + p { margin-top: 6px; }
+.yo-ahora .yo-avance { margin: 20px 0 10px; }
+.yo-ahora .yo-avance::after { background: var(--luz); }
+.yo-ahora a:not(.btn) { text-underline-offset: .2em; }
+.yo-ahora :focus-visible { outline-color: var(--nieve); }
+.yo-ahora-nada { display: block; align-content: center; }
+.yo-ahora-nada h2 { font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -.04em; font-weight: 400; line-height: 1.05; }
+.yo-ahora-nada p { margin-top: 12px; }
+
+/* ── El año, en portadas ─────────────────────────────────── */
+.yo-ano { position: relative; padding: clamp(34px, 3.8vw, 60px) var(--margen) clamp(28px, 3vw, 44px); background: var(--negro); color: var(--nieve); }
+.yo-ano-cuenta { font-size: clamp(30px, 3.2vw, 50px); line-height: 1; letter-spacing: -.04em; }
+.yo-ano-cuenta b { font-weight: 400; font-size: 2.5em; letter-spacing: -.06em; line-height: .8; margin-left: -.07em; color: #ff2d4c; }
+.yo-meta { display: flex; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.yo-meta .yo-avance { flex: 0 1 380px; }
+.yo-anos { position: absolute; z-index: 1; right: var(--margen); top: clamp(34px, 3.8vw, 60px); display: flex; gap: 6px; }
+.yo-anos button { padding: 6px 17px 8px; border-radius: 99px; font-weight: 600; font-size: 17px; line-height: 1.35; transition: background-color .25s, color .25s; }
+.yo-anos button:hover { background: rgb(255 253 248 / .16); }
+.yo-anos button[aria-pressed="true"] { background: var(--nieve); color: var(--negro); }
+.yo-ano :focus-visible { outline-color: var(--nieve); }
+.yo-meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px clamp(6px, .9vw, 14px); margin-top: clamp(20px, 2vw, 32px); }
+.yo-meses li { container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; }
+.yo-pila { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(var(--pila) * 100cqw + 10px); border-bottom: 4px solid var(--nieve); }
+.yo-pila a { position: relative; display: block; transition: translate .35s var(--rebote); }
+.yo-pila a + a { margin-top: var(--monta); }
+.yo-pila a:is(:hover, :focus-visible) { translate: 0 -8px; z-index: 1; }
+.yo-pila .portada { aspect-ratio: 1 / 1.5; box-shadow: 0 -5px 10px rgb(0 0 0 / .45); }
+.yo-mes { margin-top: 9px; text-align: center; font-size: 16px; font-weight: 500; }
+
+/* ── Carteles ────────────────────────────────────────────── */
+.yo-carteles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.yo-cartel { display: flex; flex-direction: column; min-height: clamp(440px, 37vw, 600px); padding: clamp(28px, 2.8vw, 48px) clamp(22px, 2.6vw, 46px); }
+.yo-cartel h2 { margin-bottom: 18px; }
+.yo-notas { background: var(--rojo); color: var(--nieve); }
+.yo-media { font-size: clamp(96px, 10.5vw, 176px); line-height: .86; letter-spacing: -.07em; }
+.yo-media + p { margin-top: 14px; }
+.yo-notas ol { display: flex; align-items: flex-end; gap: 4px; flex: 1; min-height: 120px; margin-top: 26px; }
+.yo-notas li { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.yo-notas i { display: block; width: 100%; height: max(4px, calc(var(--h) * 100%)); background: var(--negro); }
+.yo-escala { display: flex; justify-content: space-between; margin-top: 8px; font-weight: 600; font-size: 16px; }
+.yo-siente { background: var(--rubor); color: var(--negro); --acento: var(--negro); }
+.yo-siente > .emblema { width: clamp(130px, 13vw, 210px); height: auto; margin: auto 0; color: var(--rojo); }
+.yo-grande { font-size: clamp(44px, 4.6vw, 76px); line-height: 1; letter-spacing: -.05em; }
+.yo-siente ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--negro); }
+.yo-siente li { display: grid; justify-items: center; gap: 7px; font-size: 15px; line-height: 1.15; text-align: center; }
+.yo-siente li .emblema { width: 36px; height: 36px; color: var(--rojo); }
+.yo-lee { background: #2c0710; color: var(--luz); }
+.yo-lee ol { display: grid; gap: 14px; margin: auto 0; }
+.yo-lee li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; line-height: 1.04; letter-spacing: -.035em; font-size: calc(22px + var(--peso) * clamp(8px, 1.5vw, 24px)); }
+.yo-lee li b { font-weight: 400; color: #ff8d84; }
+.yo-lee > p { margin-top: 22px; line-height: 1.4; }
+
+/* ── Últimas reseñas ─────────────────────────────────────── */
+.yo-resenas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px clamp(24px, 3vw, 52px); }
+.yo-resenas li { display: grid; grid-template-columns: clamp(86px, 8vw, 124px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.yo-resenas li .portada { aspect-ratio: .66; }
+.yo-resenas h3 { font-size: 23px; line-height: 1.12; letter-spacing: -.03em; }
+.yo-resenas .nota { margin-top: 9px; color: var(--rojo); }
+.yo-faja { margin-top: 10px; font-weight: 600; line-height: 1.3; }
+.yo-trozo { margin-top: 6px; line-height: 1.42; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── Nivel ───────────────────────────────────────────────── */
+.yo-nivel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 90px); align-items: start; }
+.yo-nivel-lado { position: sticky; top: calc(var(--barra) + 24px); padding: clamp(24px, 2.6vw, 42px); background: var(--rojo); color: var(--nieve); }
+.yo-nivel-num { margin-left: -.06em; font-size: clamp(130px, 15vw, 250px); line-height: .78; letter-spacing: -.07em; padding-bottom: .12em; }
+.yo-nivel-lado h2 + p { margin-top: 10px; }
+.yo-nivel-lado .yo-avance { margin: 24px 0 12px; background: rgb(20 11 12 / .35); }
+.yo-nivel-lado .yo-avance::after { background: var(--nieve); }
+.yo-nivel-lado dl { margin-top: 20px; }
+.yo-nivel-lado dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0 9px; border-top: 1.5px solid rgb(255 253 248 / .4); }
+.yo-nivel-lado dd { font-weight: 700; }
+.yo-nivel legend { margin-bottom: 14px; font-size: clamp(28px, 2.7vw, 42px); line-height: 1.04; letter-spacing: -.04em; }
+.yo-escalones li { border-top: 1.5px solid var(--raya); color: var(--tinta); }
+.yo-escalones label { position: relative; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; padding: 11px 16px 13px 0; line-height: 1.3; }
+.yo-escalones .abierto { color: var(--negro); }
+.yo-escalones .abierto label { cursor: pointer; transition: background-color .25s, padding .35s var(--salida); }
+.yo-escalones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.yo-escalon-num { font-size: 40px; line-height: 1; letter-spacing: -.05em; text-align: center; }
+.yo-escalones b { display: block; font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
+.yo-escalones b + span { font-size: 16.5px; }
+.yo-escalones .abierto label:hover { background: var(--sombra); }
+.yo-escalones .abierto label:has(:checked) { background: var(--negro); color: var(--nieve); }
+.yo-escalones label:has(:checked)::after { content: 'Tu firma'; position: absolute; right: 18px; top: 50%; translate: 0 -54%; padding: 3px 13px 5px; border-radius: 99px; background: var(--rojo); font-weight: 600; font-size: 15.5px; }
+.yo-escalones label:has(:checked) > span:last-child { padding-right: 92px; }
+.yo-escalones label:has(:focus-visible) { outline: 3px solid var(--rojo); outline-offset: 2px; }
+
+/* ── Ajustes ─────────────────────────────────────────────── */
+.yo-ajustes { max-width: 1120px; min-height: 46vh; }
+.yo-ajustes > p { margin-top: 12px; }
+.yo-ajustes ul { margin-top: 22px; }
+.yo-ajustes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: center; padding: 22px 0 24px; border-top: 1.5px solid var(--raya); }
+.yo-ajustes h3 { font-size: 24px; letter-spacing: -.025em; }
+.yo-ajustes li p { margin-top: 5px; max-width: 56ch; color: var(--tinta); overflow-wrap: anywhere; }
+.yo-ajustes .acciones { margin: 0; justify-content: flex-end; }
+.yo-ajustes label:focus-within { outline: 3px solid var(--negro); outline-offset: 3px; }
+
+@media (max-width: 999px) {
+  .yo-fila { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: end; padding-top: 28px; }
+  .yo-retrato { width: 112px; padding: 4px 4px 0; }
+  .yo-base { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+  .yo-texto { display: contents; }
+  .yo h1 { font-size: clamp(44px, 13vw, 84px); }
+  .yo h1.yo-largo { font-size: clamp(30px, 8.4vw, 56px); }
+  .yo-firma, .yo-bio, .yo .acciones { grid-column: 1 / -1; margin-top: 0; }
+  .yo-cifras { justify-content: space-between; gap: 10px; padding: 0; }
+  .yo-cifras > div { gap: 6px; }
+  .yo-cifras dd { font-size: 30px; }
+  .yo-cifras dt { font-size: 16px; }
+  .yo-muro .portada { width: 108px; }
+  .yo-muro-vacio { width: 100%; background-size: 560px auto; }
+  .yo::before { background: linear-gradient(rgb(20 11 12 / .2), rgb(20 11 12 / .88) 46%, rgb(20 11 12 / .95)); }
+  .yo-primera, .yo-nivel, .yo-resenas ul, .yo-carteles { grid-template-columns: minmax(0, 1fr); }
+  .yo-nivel-lado { position: static; }
+  .yo-meses { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .yo-meta { display: block; }
+  .yo-meta p { margin-top: 10px; }
+  .yo-cartel { min-height: 400px; }
+  .yo-notas ol { min-height: 130px; }
+}
+@media (max-width: 620px) {
+  .yo-favoritos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .yo-ajustes li { grid-template-columns: minmax(0, 1fr); }
+  .yo-ajustes .acciones { justify-content: flex-start; }
+  .yo-anos { position: static; margin: 0 0 22px -8px; flex-wrap: wrap; }
+  .yo-lee li { font-size: calc(21px + var(--peso) * 12px); }
+  .yo-escalones label { grid-template-columns: 46px minmax(0, 1fr); }
+  .yo-escalon-num { font-size: 30px; }
+  .yo-escalones label:has(:checked)::after { position: static; grid-column: 2; translate: none; width: fit-content; }
+  .yo-escalones label:has(:checked) > span:last-child { padding-right: 0; }
+}

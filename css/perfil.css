@@ -80,30 +80,6 @@
 .politica-hoja { max-height: 56vh; overflow-y: auto; padding-right: 10px; font-size: 17px; }
 .politica-hoja h2 { font-size: 24px; }
 
-/* ══ Nivel ═══════════════════════════════════════════════════ */
-.exlibris-emblema:has(.retrato) { width: 62%; aspect-ratio: auto; padding: 0; background: none; border-radius: 0; }
-.exlibris .exlibris-usuario { margin-top: 6px; font-size: 18px; overflow-wrap: anywhere; }
-.exlibris .exlibris-titulo { margin-top: 12px; padding-top: 12px; border-top: 1.5px solid var(--raya); color: var(--hondo); font-weight: 600; font-size: 19px; line-height: 1.25; }
-.nivel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 30px clamp(32px, 5vw, 90px); align-items: center; margin-top: clamp(24px, 3vw, 44px); }
-/* La nieve sube dentro de la ventana según te acercas al nivel siguiente. */
-.nivel-ventana { position: relative; height: clamp(260px, 25vw, 370px); overflow: hidden; border: 8px solid var(--negro); border-radius: 999px 999px 0 0; }
-.nivel-ventana .vista { position: absolute; inset: 0; }
-.nivel-nieve { position: absolute; left: -2px; right: -2px; bottom: 0; height: calc(26% + var(--parte) * 62%); background: var(--nieve); border-radius: 50% 50% 0 0 / 26px 34px 0 0; }
-.nivel-num { position: absolute; z-index: 2; left: 0; right: 0; bottom: 10px; text-align: center; font-size: clamp(60px, 6vw, 92px); line-height: 1; letter-spacing: -.05em; color: var(--rojo); }
-.nivel h3 { font-size: clamp(30px, 3.4vw, 52px); }
-.nivel-cuentas { display: grid; gap: 4px; margin-top: 18px; }
-.nivel-cuentas li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0 8px; border-bottom: 1.5px solid var(--raya); }
-.nivel-cuentas b { font-weight: 600; white-space: nowrap; }
-.titulos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.titulos label { position: relative; cursor: pointer; }
-.titulos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.titulos span { display: block; padding: 8px 19px 10px; border-radius: 99px; background: var(--sombra); font-weight: 500; line-height: 1.35; transition: background-color .25s, color .25s; }
-.titulos label:hover :not(:disabled):not(:checked) + span { background: var(--rubor); }
-.titulos :checked + span { background: var(--rojo); color: var(--nieve); }
-.titulos :focus-visible + span { outline: 3px solid var(--negro); outline-offset: 2px; }
-.titulos :disabled { cursor: default; }
-.titulos :disabled + span { background: none; box-shadow: inset 0 0 0 1.5px var(--raya); color: var(--tinta); }
-
 /* Subir de nivel */
 .ascenso { display: grid; justify-items: center; text-align: center; gap: 10px; }
 .ascenso .retrato { width: 150px; animation: cambia-icono .8s var(--rebote) both; }
@@ -114,8 +90,6 @@
 .carta-firma .retrato { width: 46px; flex: none; }
 .carta-firma b { display: block; font-weight: 600; line-height: 1.2; }
 .carta-firma span span { display: block; margin-top: 2px; color: var(--hondo); font-size: 16px; line-height: 1.25; }
-
-.zona-cuenta .acciones { margin-top: 24px; }
 
 @media (max-width: 999px) {
   .crear .registro-lado { height: 430px; }
@@ -130,5 +104,4 @@
   .iconos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; }
   .iconos label { font-size: 13px; }
   .generos label { flex-basis: 40px; }
-  .nivel { grid-template-columns: minmax(0, 1fr); }
 }
