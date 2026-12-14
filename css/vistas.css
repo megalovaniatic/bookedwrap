@@ -74,28 +74,23 @@
 .recomendados-faja { margin-top: 15px; font-weight: 500; font-size: 18px; line-height: 1.28; letter-spacing: -.012em; }
 .recomendados-libro { margin-top: 7px; font-size: 15px; line-height: 1.4; color: var(--tinta); }
 
-.rusa { padding-top: clamp(72px, 9vw, 150px); }
-.rusa-cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 40px; padding: 0 var(--margen) clamp(22px, 2.6vw, 40px); }
-.rusa-cabeza .entradilla { margin: 0 0 .5em; }
-.rusa-balda { --alto: clamp(330px, 58vh, 560px); display: flex; height: var(--alto); border-bottom: 18px solid var(--negro); box-sizing: content-box; }
-.rusa-libro {
-  position: relative; flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; background: var(--redondez), var(--grano), var(--cuero); text-decoration: none;
-  transition: flex-grow .8s var(--salida), flex-basis .8s var(--salida);
-}
-.rusa-libro.abierto { flex: 0 0 calc(var(--alto) * var(--ratio)); }
-.rusa-libro:focus-visible { outline-offset: -6px; z-index: 1; }
-.rusa-canto { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; justify-content: space-between; align-items: center; padding: 64px 0 34px; transition: opacity .3s; }
-.rusa-canto::before { /* los nervios del lomo */
-  content: ''; position: absolute; inset: 0;
-  background: var(--nervio) 0 10px / 100% 12px no-repeat, var(--nervio) 0 44px / 100% 12px no-repeat, var(--nervio) 0 calc(100% - 14px) / 100% 12px no-repeat;
-}
-.rusa-canto > * { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; line-height: 1.1; }
-.rusa-canto b { flex: 0 1 auto; min-height: 0; overflow: hidden; text-overflow: ellipsis; padding-top: 12px; font-weight: 500; font-size: clamp(18px, 1.95vw, 30px); letter-spacing: -.03em; }
-.rusa-canto span { flex: none; font-size: 14px; font-weight: 500; }
-.rusa-portada { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--alto) * var(--ratio)); opacity: 0; transition: opacity .4s; }
-.rusa-portada .portada { height: 100%; aspect-ratio: auto; }
-.rusa-libro.abierto .rusa-portada { opacity: 1; }
-.rusa-libro.abierto .rusa-canto { opacity: 0; }
+.estanterias { padding-top: clamp(72px, 9vw, 150px); }
+.estanterias-cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 40px; padding: 0 var(--margen); }
+.estanterias-cabeza .entradilla { margin: 0 0 .5em; }
+.estanterias-elegir { display: flex; flex-wrap: wrap; gap: 8px; padding: clamp(18px, 2vw, 30px) var(--margen) clamp(24px, 2.6vw, 40px); }
+.estanterias-elegir button { flex: none; padding: 9px 20px 11px; border-radius: 99px; background: var(--sombra); font-weight: 500; font-size: 17px; line-height: 1.3; transition: background-color .25s, color .25s; }
+.estanterias-elegir button:hover { background: var(--negro); color: var(--nieve); }
+.estanterias-elegir button[aria-pressed="true"] { background: var(--rojo); color: var(--nieve); }
+.repisa { display: flex; height: var(--alto); overflow: auto hidden; scrollbar-width: none; background: var(--negro); border-bottom: 18px solid var(--negro); box-sizing: content-box; }
+.repisa .canto { flex: 1 0 var(--ancho); height: 100%; border-radius: 0; transition: flex-grow .7s var(--salida), flex-basis .7s var(--salida); }
+.repisa .canto:is(:hover, :focus-visible) { translate: none; filter: none; }
+.repisa .canto.abierto { flex: 0 0 calc(var(--alto) * var(--ratio)); }
+.repisa .canto > :not(.repisa-portada) { transition: opacity .3s, background-position 1.1s var(--salida); }
+.repisa .canto.abierto > :not(.repisa-portada) { opacity: 0; }
+.repisa.llega .canto { animation: a-la-balda .7s calc(var(--i) * 35ms) var(--salida) both; }
+.repisa-portada { position: absolute; z-index: 1; left: 0; top: 0; height: 100%; width: calc(var(--alto) * var(--ratio)); opacity: 0; transition: opacity .4s; }
+.repisa-portada .portada { height: 100%; aspect-ratio: auto; }
+.repisa .abierto .repisa-portada { opacity: 1; }
 
 .porque { padding: clamp(64px, 8vw, 130px) var(--margen) 0; }
 .porque .titulo { max-width: 24ch; }
@@ -119,6 +114,6 @@
   .recomendados { display: flex; overflow-x: auto; margin-inline: calc(var(--margen) * -1); padding: 14px var(--margen) 4px; scroll-snap-type: x proximity; scroll-padding: var(--margen); }
   .recomendados li { flex: 0 0 44vw; max-width: 220px; scroll-snap-align: start; }
   .recomendados-faja { font-size: 16.5px; }
-  .rusa-balda { overflow-x: auto; --alto: 350px; }
-  .rusa-libro { flex: 0 0 54px; }
+  .estanterias-elegir { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .estanterias-elegir button { font-size: 16px; padding-inline: 17px; }
 }

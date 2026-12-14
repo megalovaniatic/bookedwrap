@@ -196,8 +196,6 @@ $('#pie').innerHTML = `
     <div><blockquote class="pie-cita">¡Un minuto entero de felicidad! ¿Acaso es poco para toda una vida?</blockquote>
     <p>Fiódor Dostoievski, Noches blancas, 1848</p></div>
     <div class="pie-texto">
-      <p>Los datos y las portadas vienen de <a class="enlace" href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> y de <a class="enlace" href="https://inventaire.io" target="_blank" rel="noopener">Inventaire</a>, dos catálogos públicos y abiertos.</p>
-      <p>Lo que apuntas se guarda solo en este navegador. <a class="enlace" href="#/perfil">Haz una copia</a> de vez en cuando.</p>
       <p><a class="enlace" href="#/privacidad">Política de privacidad</a></p>
     </div>
   </div>

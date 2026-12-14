@@ -1,5 +1,6 @@
 // El buscador de la barra: sugiere libros mientras se escribe y lleva a «Buscar» para verlos todos.
 import { $, $$, on, esc, debounce } from '../lib/dom.js';
+import { yearText } from '../lib/dates.js';
 import { search, fold } from '../catalog.js';
 import { PICKS } from '../data/books.js';
 import { motif } from '../motifs.js';
@@ -43,7 +44,7 @@ export function mountQuickSearch(form, { go }) {
     if (items[active]) input.setAttribute('aria-activedescendant', items[active].id); else input.removeAttribute('aria-activedescendant');
   };
   const paint = (books, q, waiting) => {
-    listing.innerHTML = books.map((b, i) => `<li role="option" id="sugerencia-${i}" aria-selected="false"><a href="#/libro/${b.id}" tabindex="-1">${cover(b)}<span><b>${esc(b.title)}</b><span>${esc(b.year ? `${b.author}, ${b.year}` : b.author)}</span></span></a></li>`).join('');
+    listing.innerHTML = books.map((b, i) => `<li role="option" id="sugerencia-${i}" aria-selected="false"><a href="#/libro/${b.id}" tabindex="-1">${cover(b)}<span><b>${esc(b.title)}</b><span>${esc(b.year ? `${b.author}, ${yearText(b.year)}` : b.author)}</span></span></a></li>`).join('');
     active = -1;
     input.removeAttribute('aria-activedescendant');
     $('.sugerencias-todo', panel).textContent = books.length || !waiting ? `Ver todo lo que sale con «${q}»` : 'Buscando…';

@@ -1,6 +1,6 @@
 import { bookById, moreByAuthor, synopsis } from '../catalog.js';
 import { $, esc, num, plural } from '../lib/dom.js';
-import { ago, longDate } from '../lib/dates.js';
+import { ago, longDate, yearText } from '../lib/dates.js';
 import { kremlin, setClock, snow } from '../ui/scene.js';
 import { VIEWS } from '../ui/header.js';
 import { actions, mountActions } from '../ui/actions.js';
@@ -14,7 +14,7 @@ import * as store from '../store.js';
 let fresh = null;
 export const justSaved = (id) => { fresh = id; };
 
-const facts = (b) => [b.year ? `Publicado en ${b.year < 0 ? `el ${-b.year} a. C.` : b.year}` : '', b.pages ? `${num(b.pages)} páginas` : ''].filter(Boolean).map((s) => `${s}.`).join(' ');
+const facts = (b) => [b.year ? `Publicado en ${b.year < 0 ? 'el ' : ''}${yearText(b.year)}` : '', b.pages ? `${num(b.pages)} páginas` : ''].filter(Boolean).map((s) => `${s}.`).join(' ');
 
 function status(b) {
   const s = store.shelfOf(b.id);
@@ -87,7 +87,7 @@ export default {
     moreByAuthor(b, ctx).then((books) => {
       if (!books.length || ctx.signal.aborted) return;
       const box = $('.del-autor', root);
-      $('.fichas', box).innerHTML = books.slice(0, 6).map((x) => `<li><a class="ficha" href="#/libro/${x.id}">${cover(x)}<b>${esc(x.title)}</b><span>${esc(x.year ?? '')}</span></a></li>`).join('');
+      $('.fichas', box).innerHTML = books.slice(0, 6).map((x) => `<li><a class="ficha" href="#/libro/${x.id}">${cover(x)}<b>${esc(x.title)}</b><span>${x.year ? yearText(x.year) : ''}</span></a></li>`).join('');
       box.hidden = false;
     }).catch(() => {});
 

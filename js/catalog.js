@@ -66,7 +66,7 @@ const FIELDS = [
 const ask = async (params, signal) => (await fromOL(`/search.json?${new URLSearchParams({ fields: FIELDS, lang: 'es', ...params })}`, signal)).docs ?? [];
 
 // ── Nombres y títulos presentables ───────────────────────────────
-const AUTHORS = Object.fromEntries(PICKS.filter((b) => b.slug !== 'picnic').map((b) => [b.authorKey, b.author]));
+const AUTHORS = Object.fromEntries(Object.values(PICK).filter((b) => b.slug !== 'picnic' && b.slug !== 'lazarillo').map((b) => [b.authorKey, b.author]));
 const LATIN = /^[\p{Script=Latin}\p{M}\s.,'’\-]+$/u;
 const CLUMSY = /[ʹʺ︠︡ĭǐ͡]|\s{2,}/u;
 

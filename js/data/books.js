@@ -1,6 +1,7 @@
 // Libros recomendados. Las portadas y los datos vienen de Open Library (openlibrary.org);
 // las frases de las fajas están escritas para esta web: no son citas de críticos ni de los libros.
 import { genresOfSlug } from './genres.js';
+import { MORE } from './shelf-books.js';
 
 export const PICKS = [
   { id: "OL676009W", title: "El maestro y Margarita", author: "Mijaíl Bulgákov", authorKey: "OL52940A", year: 1967, pages: 486, cover: 15133001, ratio: 0.64, faja: "El diablo visita Moscú. Su gato juega al ajedrez.", emotions: ["extraneza","risa","amor"], rusa: true, slug: "maestro" },
@@ -85,5 +86,6 @@ export const PICKS = [
 
 PICKS.forEach((b) => { b.genres = genresOfSlug(b.slug); });
 
-export const PICK = Object.fromEntries(PICKS.map((b) => [b.id, b]));
+/** Todo lo que la web ya conoce, por identificador: los recomendados y los de las estanterías. */
+export const PICK = Object.fromEntries([...MORE, ...PICKS].map((b) => [b.id, b]));
 export const bySlug = (...slugs) => slugs.map((s) => PICKS.find((b) => b.slug === s));

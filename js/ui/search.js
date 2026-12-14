@@ -1,5 +1,6 @@
 // El buscador: lo comparten «Buscar» y el primer paso de «Registrar lectura».
 import { $, on, esc, debounce, num } from '../lib/dom.js';
+import { yearText } from '../lib/dates.js';
 import { search } from '../catalog.js';
 import { PICKS } from '../data/books.js';
 import { motif } from '../motifs.js';
@@ -21,7 +22,7 @@ export const wall = ({ title, href }) => `
   <h2 class="titulo">${title}</h2>
   <ul class="muro">${PICKS.map((b) => `<li><a href="${href(b)}" aria-label="${esc(b.title)}, de ${esc(b.author)}">${cover(b)}<span class="muro-faja" aria-hidden="true">${esc(b.faja)}</span></a></li>`).join('')}</ul>`;
 
-const facts = (b) => (b.year ? `${b.author}, ${b.year}` : b.author);
+const facts = (b) => (b.year ? `${b.author}, ${yearText(b.year)}` : b.author);
 const mine = (b) => {
   if (store.readsOf(b.id).length) return 'Ya lo has leído';
   return { leyendo: 'Lo estás leyendo', pendientes: 'Está en Por leer' }[store.shelfOf(b.id)?.state] ?? '';

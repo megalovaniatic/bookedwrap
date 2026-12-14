@@ -1,7 +1,7 @@
 // Las tarjetas del wrapped. Cada una cuenta una sola cosa.
 import { fold } from '../catalog.js';
 import { dec, list, num, plural } from '../lib/dom.js';
-import { span, today } from '../lib/dates.js';
+import { span, today, yearText } from '../lib/dates.js';
 import { hash } from '../motifs.js';
 import { PORTRAITS } from '../portraits.js';
 import { leather } from '../ui/book.js';
@@ -241,7 +241,7 @@ function receipt(r) {
   add('Te lo bebiste', r.fastest, r.fastest && plural(r.fastest.days, 'día', 'días'));
   add('Os tomasteis vuestro tiempo', r.slowest?.id !== r.fastest?.id ? r.slowest : null, r.slowest && plural(r.slowest.days, 'día', 'días'));
   add('No hubo química', r.worst, r.worst && `${dec(r.worst.rating)} de 5`);
-  if (r.oldest) rows.push(['El más antiguo', r.oldest.book.title, r.oldest.book.year < 0 ? `${-r.oldest.book.year} a. C.` : String(r.oldest.book.year)]);
+  if (r.oldest) rows.push(['El más antiguo', r.oldest.book.title, yearText(r.oldest.book.year)]);
   const top = 560;
   const lane = 146;
   const bottom = top + rows.length * lane + 210;
@@ -259,10 +259,10 @@ function receipt(r) {
 // ── 11. Edad lectora ─────────────────────────────────────────────
 function age(r) {
   const years = r.year - r.born;
-  const s = String(r.born);
+  const s = yearText(r.born);
   const t = `${years}`;
   const size = sizeFor(t, 640, 620);
-  const era = r.born < 1800 ? 'Escribes con pluma y te escandaliza el café.' : r.born < 1880 ? 'Tienes corsé, dos duelos pendientes y opiniones sobre el ferrocarril.' : r.born < 1930 ? 'Vas en tranvía, fumas en los entierros y el siglo te parece ruidoso.' : r.born < 1980 ? 'Todavía marcas los números con el dedo en la rueda.' : 'Tienes wifi, pero el corazón en papel.';
+  const era = r.born < 500 ? 'Llevas sandalias todo el año y consultas al oráculo antes de empezar un libro.' : r.born < 1800 ? 'Escribes con pluma y te escandaliza el café.' : r.born < 1880 ? 'Tienes corsé, dos duelos pendientes y opiniones sobre el ferrocarril.' : r.born < 1930 ? 'Vas en tranvía, fumas en los entierros y el siglo te parece ruidoso.' : r.born < 1980 ? 'Todavía marcas los números con el dedo en la rueda.' : 'Tienes wifi, pero el corazón en papel.';
   return card(r, 'edad', { bg: negro, ink: nieve, say: `Tu edad lectora es ${plural(years, 'año', 'años')}: la mitad de lo que has leído es de ${s} o antes.` },
     rays('#260a10', MID, 960, 1500, 26) + move('gira', 0, rings(MID, 880, [470, 390, 310], [rojo, negro, rojo]))
     + title('Tu edad lectora', M, 200, { h: 160, lines: 1, max: 150, fill: nieve, i: 1 }).svg

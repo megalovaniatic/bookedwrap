@@ -3,14 +3,14 @@ import { coverURL } from '../catalog.js';
 import { hash, motif } from '../motifs.js';
 import { EMOTION } from '../data/tags.js';
 import { clamp, dec, esc } from '../lib/dom.js';
-import { fitBalanced, widthAt100 } from '../lib/type.js';
+import { widthAt100 } from '../lib/type.js';
 
 // La casa encuaderna todo en piel roja; cada libro tiene siempre el mismo tinte.
 const LEATHER = ['#7c0d1e', '#8f1325', '#660916', '#991a2a', '#580b16', '#82151b'];
 export const leather = (id) => LEATHER[hash(id) % LEATHER.length];
 const ratioOf = (b) => b.ratio ?? 0.66;
 /** Ancho de las letras de pan de oro, a 100 px. */
-const gold = (text) => widthAt100(text, 600, -0.005) * 1.03;
+export const gold = (text) => widthAt100(text, 600, -0.005) * 1.03;
 
 // ── Portada ──────────────────────────────────────────────────────
 const IRONS = ['estrella', 'flor', 'luna', 'pajaro', 'llama', 'arbol', 'barco', 'sol'];
@@ -52,35 +52,50 @@ export function volume(b, { band = null, size = 'L', cls = '', lazy = false, var
 }
 
 // ── Canto: el lomo de un libro en la balda ───────────────────────
-const TOOLING = { nervios: 22, filetes: 28, tejuelo: 26, rombos: 46 }; // manera de dorar y lo que ocupa abajo
-const TOP = 68; // el hierro y los filetes de arriba
-export const spineWidth = (b) => clamp(Math.round(30 + (b.pages ?? 280) / 11), 40, 104);
-/** `height` es lo que mide en píxeles el lomo más alto de la balda: con eso se calcula la letra para que quepa el título. */
+// Todos miden lo mismo de alto; el grueso depende de las páginas. El texto va en horizontal, como en los libros encuadernados.
+const TOOLING = ['nervios', 'filetes', 'tejuelo', 'rombos']; // maneras de dorar
+const HEAD = 58, SIGN = 34, TAIL = 44; // el hierro de arriba, quien lo firma y el adorno de abajo
+const COMPOUND = /(García Márquez|García Lorca|Vargas Llosa|Martín Gaite|Pardo Bazán|Ruiz Zafón|Bioy Casares|Le Guin|Le Fanu|du Maurier|Lope de Vega|Tirso de Molina|Duque de Rivas|Teresa de Jesús|Marco Aurelio)$/;
+const SHORT = { 'Dante Alighieri': 'Dante', 'Pedro Calderón de la Barca': 'Calderón' };
+/** Cómo firma en el lomo: casi siempre, el apellido. */
+const surname = (b) => SHORT[b.author] ?? b.author.match(COMPOUND)?.[0] ?? b.author.split(' ').at(-1);
+const widest = (text) => Math.max(...text.split(/\s+/).map(gold));
+/** El grueso en píxeles: crece con las páginas y nunca parte una palabra del título. */
+export const spineWidth = (b) => {
+  const [base, min, max, letter] = innerWidth < 700 ? [52, 66, 112, 0.125] : [62, 76, 150, 0.15];
+  return Math.round(clamp(Math.max(base + (b.pages ?? 280) / 11, widest(b.title) * letter + 16, gold(surname(b)) * 0.12 + 14), min, max));
+};
+/** El cuerpo de letra más grande con el que el título entra en su recuadro. */
+function fitTitle(title, w, h) {
+  const fit = (words, from) => {
+    for (let size = 25; size >= from; size -= 0.5) {
+      const max = (w / size) * 97;
+      let lines = 1, line = '';
+      for (const word of words) {
+        const next = line ? `${line} ${word}` : word;
+        if (gold(next) <= max) line = next; else { if (line) lines += 1; line = word; }
+      }
+      if (Math.max(...words.map(gold)) <= max && lines * size * 1.1 <= h) return { size, text: words.join(' ') };
+    }
+    return null;
+  };
+  // Mejor si las palabras cortas no se quedan solas en una línea.
+  return fit(title.replace(/(?<=^|\s)(\S{1,3})\s+(?=\S)/g, '$1\u00a0').split(' '), 15) ?? fit(title.split(/\s+/), 9) ?? { size: 9, text: title };
+}
+/** Lo que comparten la biblioteca y las estanterías del inicio. */
+export function binding(b, { width = spineWidth(b), height, iron }) {
+  const style = TOOLING[(hash(b.id) >>> 8) % TOOLING.length];
+  const { size, text } = fitTitle(b.title, width - 14, height - HEAD - SIGN - TAIL - 14);
+  const sign = Math.min(14, ((width - 12) / gold(surname(b))) * 97);
+  return {
+    cls: `canto canto-${style}`,
+    vars: `--cuero:${leather(b.id)};--ancho:${width}px;--cuerpo:${size}px;--firma:${sign.toFixed(1)}px`,
+    html: `${motif(iron ?? 'estrella')}<span class="canto-titulo"><span>${esc(text)}</span></span><span class="canto-autor">${esc(surname(b))}</span>`,
+  };
+}
 export function spine(b, { emotions = [], href, label, i = 0, height = 320 } = {}) {
-  const h = hash(b.id);
-  const style = Object.keys(TOOLING)[(h >>> 8) % 4];
-  const mark = EMOTION[emotions[0]]?.motif ?? 'estrella';
-  const width = spineWidth(b);
-  const tall = Math.round(height * (0.84 + ((h >>> 4) % 17) / 100));
-  const author = b.author.split(' ').at(-1);
-  const room = tall - TOP - TOOLING[style];
-  const left = room - gold(author) * 0.14 - 16;
-  const long = gold(b.title);
-  let size = Math.min(width * 0.46, 29, (left / long) * 100);
-  let twice = false;
-  if (size < 21 && width >= 50 && b.title.includes(' ')) {
-    const half = Math.max(...fitBalanced(b.title, { maxW: 1000, maxLines: 2 }).lines.map(gold));
-    const split = Math.min(width * 0.33, 25, (left / half) * 100);
-    if (split > size) { size = split; twice = true; }
-  }
-  const bare = size < 14; // si no cabe todo, manda el título
-  if (bare) { size = Math.max(13, Math.min(20, (room / long) * 100)); twice = false; }
-  return `<a class="canto canto-${style} ${twice ? 'canto-doble' : ''}" href="${esc(href ?? `#/libro/${b.id}`)}" aria-label="${esc(label ?? `${b.title}, de ${b.author}`)}"
-    style="--cuero:${leather(b.id)};--arriba:${TOP}px;--abajo:${TOOLING[style]}px;--i:${i};--ancho:${width}px;--alto:${tall}px;--cuerpo:${size.toFixed(1)}px">
-    <span class="canto-titulo">${esc(b.title)}</span>
-    ${bare ? '' : `<span class="canto-autor">${esc(author)}</span>`}
-    ${motif(mark)}
-  </a>`;
+  const s = binding(b, { height, iron: EMOTION[emotions[0]]?.motif });
+  return `<a class="${s.cls}" href="${esc(href ?? `#/libro/${b.id}`)}" aria-label="${esc(label ?? `${b.title}, de ${b.author}`)}" style="${s.vars};--i:${i};--alto:${height}px">${s.html}</a>`;
 }
 
 // ── Nota: cinco discos, con medios ───────────────────────────────

@@ -2,7 +2,7 @@
 import { EMOTION } from '../data/tags.js';
 import { $, $$, on, esc, clamp, debounce, num, plural, reduced } from '../lib/dom.js';
 import { MONTHS, ago, longDate, range, today } from '../lib/dates.js';
-import { cover, rating, spine, spineWidth, volume } from '../ui/book.js';
+import { cover, gold, rating, spine, spineWidth, volume } from '../ui/book.js';
 import { chandelier, crest, enfilade, furnish, pilaster } from '../ui/palacio.js';
 import { setClock } from '../ui/scene.js';
 import { trinket, trinketBox } from '../ui/trinkets.js';
@@ -61,29 +61,39 @@ function summary() {
 
 // ── Los lomos, colocados en baldas ───────────────────────────────
 const monthOf = (x) => x.read?.end.slice(0, 7);
-function card(ym, before) { // el año solo se dice cuando cambia
+/** La etiqueta del mes, en el canto de la balda. El año solo se dice cuando cambia. */
+function card(ym, before) {
   const [y, m] = ym.split('-').map(Number);
-  const year = before?.slice(0, 4) !== String(y);
-  const width = year ? 62 : 46;
-  return { width, html: `<div class="balda-mes" style="width:${width}px"><b>${MONTHS[m - 1]}</b>${year ? `<span>${y}</span>` : ''}</div>` };
+  const text = `${MONTHS[m - 1]}${before?.slice(0, 4) !== String(y) ? ` ${y}` : ''}`;
+  return { width: Math.ceil(gold(text) * 0.15) + 26, html: `<span class="balda-mes">${text}</span>` };
 }
 const facts = (x) => (x.read ? `${x.book.title}, de ${x.book.author}. ${x.read.rating ? `${String(x.read.rating).replace('.', ',')} de 5. ` : ''}Leído ${range(x.read.start, x.read.end)}` : `${x.book.title}, de ${x.book.author}`);
 
+const GAP = 12; // aire entre un mes y otro
 function shelves(items, { width, height, seed, ladder }) {
   const months = prefs.sort === 'fecha' && items[0]?.read;
   const rows = [];
   let row = { used: 0, html: '' };
-  const turn = () => { rows.push(row); row = { used: 0, html: '' }; };
+  let group = null; // los libros de un mes, encima de su etiqueta
+  const close = () => {
+    if (!group) return;
+    row.html += `<div class="balda-grupo" style="min-width:${group.min}px">${group.html}</div>`;
+    row.used += Math.max(group.used, group.min) + GAP;
+    group = null;
+  };
+  const turn = () => { close(); rows.push(row); row = { used: 0, html: '' }; };
   items.forEach((x, i) => {
     const before = i ? monthOf(items[i - 1]) : null;
     const sign = months && monthOf(x) !== before ? card(monthOf(x), before) : null;
     const w = spineWidth(x.book);
-    if (row.used && row.used + (sign?.width ?? 0) + w > width) turn(); // el mes no se separa de su primer libro
-    if (sign) { row.html += sign.html; row.used += sign.width; }
-    row.html += spine(x.book, { emotions: x.emotions, label: facts(x), i, height });
-    row.used += w;
+    if (sign) close();
+    const need = row.used + (group ? Math.max(group.used + w, group.min) : Math.max(w, sign?.width ?? 0));
+    if ((row.used || group) && need > width) turn();
+    group ??= { used: 0, min: sign?.width ?? 0, html: sign?.html ?? '' };
+    group.html += spine(x.book, { emotions: x.emotions, label: facts(x), i, height });
+    group.used += w;
   });
-  if (row.used) turn();
+  if (group) turn();
   const next = trinketBox(seed);
   return rows.map((r, i) => {
     const climb = ladder && i === rows.length - 1 && width - r.used > height * 0.6;

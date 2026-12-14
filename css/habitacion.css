@@ -28,10 +28,6 @@
 .balda .canto { animation: a-la-balda .8s calc(min(var(--i), 26) * 32ms) var(--salida) both; }
 @keyframes a-la-balda { from { transform: translateY(-46px) rotate(2deg); opacity: 0; } }
 .quieta .canto { animation: none; }
-.balda-mes { align-self: stretch; flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 7px; padding-bottom: 18px; color: var(--tinta); line-height: 1; white-space: nowrap; }
-.balda-mes > * { writing-mode: vertical-rl; rotate: 180deg; }
-.balda-mes b { font-weight: 400; font-size: 25px; letter-spacing: -.03em; }
-.balda-mes span { font-size: 15px; }
 .balda-trastos { display: flex; align-items: flex-end; gap: 34px; margin-left: 40px; height: 100%; }
 .cachivache { width: auto; height: calc(var(--balda, 250px) * .58); flex: none; overflow: visible; }
 .vela-llama { transform-origin: 50% 100%; transform-box: fill-box; animation: llama 2.2s ease-in-out infinite; }
@@ -118,7 +114,6 @@
   .sala-mandos { gap: 12px; }
   .filtro { order: 3; flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--margen)); margin-right: calc(var(--margen) * -1); }
   .filtro button { flex: none; }
-  .balda-mes b { font-size: 21px; }
   .perfil { grid-template-columns: 1fr; gap: 34px; }
   .exlibris { width: min(270px, 76%); margin: 0 auto; padding: 28px 26px 30px; }
   .favoritos-balda { gap: 10px; padding: 0; }

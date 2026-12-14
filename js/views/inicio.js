@@ -1,11 +1,12 @@
 import { CLAIM } from '../config.js';
 import { PICKS, bySlug } from '../data/books.js';
+import { SHELVES } from '../data/shelves.js';
 import { EMOTIONS, EMOTION } from '../data/tags.js';
 import { $, $$, on, esc, list, reduced, dec, clamp } from '../lib/dom.js';
 import { ago } from '../lib/dates.js';
 import { setFitted } from '../lib/type.js';
 import { motif } from '../motifs.js';
-import { cover, leather, volume } from '../ui/book.js';
+import { binding, cover, spineWidth, volume } from '../ui/book.js';
 import { kremlin, snow, setClock, arcade } from '../ui/scene.js';
 import { GENRE } from '../data/genres.js';
 import * as account from '../account.js';
@@ -15,8 +16,6 @@ import * as store from '../store.js';
 
 const SILL = bySlug('quijote', 'frankenstein', 'orgullo', 'karenina', 'noches', 'maestro', 'guerra', 'cumbres', 'eyre');
 const START = 4;
-const RUSSIAN = PICKS.filter((b) => b.rusa);
-const OPEN = RUSSIAN.findIndex((b) => b.slug === 'karamazov');
 const CLASSICS = PICKS.filter((b) => b.rusa || b.year <= 1970);
 
 const wanted = (b) => store.shelfOf(b.id)?.state === 'pendientes';
@@ -187,31 +186,62 @@ function mountFeelings(box) {
   return () => clearInterval(timer);
 }
 
-// ── La estantería rusa: los lomos se abren y enseñan la portada ──
-const russianShelf = () => `
-  <section class="rusa" aria-labelledby="rusa-titulo">
-    <div class="rusa-cabeza"><h2 class="titulo" id="rusa-titulo">La estantería rusa</h2><p class="entradilla">${RUSSIAN.length} libros para un invierno largo.</p></div>
-    <div class="rusa-balda">${RUSSIAN.map((b, i) => `<a class="rusa-libro ${i === OPEN ? 'abierto' : ''}" href="#/libro/${b.id}" data-id="${b.id}" aria-label="${esc(b.title)}, de ${esc(b.author)}"
-      style="--cuero:${leather(b.id)};--ratio:${b.ratio}"><span class="rusa-canto"><b>${esc(b.title)}</b><span>${esc(b.author.split(' ').at(-1))}</span></span><span class="rusa-portada"></span></a>`).join('')}</div>
+// ── Las estanterías: se elige una y sus lomos se abren y enseñan la portada ──
+let shelf = Math.floor(Date.now() / 864e5) % SHELVES.length; // cada día empieza por una distinta
+const bookcase = () => `
+  <section class="estanterias" aria-labelledby="estanteria-titulo">
+    <div class="estanterias-cabeza"><h2 class="titulo" id="estanteria-titulo" aria-live="polite"></h2><p class="entradilla"></p></div>
+    <div class="estanterias-elegir" role="group" aria-label="Elegir estantería">${SHELVES.map((s, i) => `<button type="button" data-estanteria="${i}" aria-pressed="${i === shelf}">${esc(s.tab)}</button>`).join('')}</div>
+    <div class="repisa"></div>
   </section>`;
 
 function mountShelf(box) {
-  const items = $$('.rusa-libro', box);
+  const board = $('.repisa', box);
+  let books = [], items = [], width = 0, ready = false;
   const open = (el) => {
-    const face = $('.rusa-portada', el);
-    if (!face.innerHTML) face.innerHTML = cover(RUSSIAN.find((x) => x.id === el.dataset.id), { size: 'L', lazy: false });
+    const face = $('.repisa-portada', el);
+    if (!face.innerHTML) face.innerHTML = cover(books[items.indexOf(el)], { size: 'L', lazy: false });
     items.forEach((x) => x.classList.toggle('abierto', x === el));
   };
-  const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { open(items[OPEN]); seen.disconnect(); } }, { rootMargin: '300px' });
+  const paint = ({ enter = false } = {}) => {
+    const { name, note, iron, books: all } = SHELVES[shelf];
+    books = all;
+    width = board.clientWidth;
+    const height = Math.round(innerWidth < 1000 ? 350 : clamp(innerHeight * 0.54, 330, 520));
+    const natural = books.map(spineWidth);
+    const spare = width - Math.max(...books.map((b) => b.ratio)) * height;
+    const scale = clamp(spare / natural.reduce((s, w) => s + w, 0), innerWidth < 1000 ? 1 : 0.84, 1.3); // en pantallas estrechas la balda se desliza
+    $('.titulo', box).textContent = name;
+    $('.entradilla', box).textContent = note;
+    board.style.setProperty('--alto', `${height}px`);
+    board.classList.toggle('llega', enter && !reduced());
+    board.scrollLeft = 0;
+    board.innerHTML = books.map((b, i) => {
+      const s = binding(b, { width: Math.round(natural[i] * scale), height, iron });
+      return `<a class="${s.cls}" href="#/libro/${b.id}" aria-label="${esc(b.title)}, de ${esc(b.author)}" style="${s.vars};--ratio:${b.ratio};--i:${i}">${s.html}<span class="repisa-portada"></span></a>`;
+    }).join('');
+    items = $$('.canto', board);
+    if (ready) open(items[0]);
+  };
+  paint();
+  const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ready = true; open(items[0]); seen.disconnect(); } }, { rootMargin: '300px' });
   seen.observe(box);
-  on(box, 'pointerover', '.rusa-libro', (e, el) => { if (e.pointerType === 'mouse') open(el); });
-  on(box, 'focusin', '.rusa-libro', (e, el) => { if (el.matches(':focus-visible')) open(el); });
+  const ro = new ResizeObserver(() => { if (board.isConnected && board.clientWidth !== width) paint(); });
+  ro.observe(board);
+  on(box, 'click', '[data-estanteria]', (e, el) => {
+    shelf = Number(el.dataset.estanteria);
+    $$('[data-estanteria]', box).forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+    el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    paint({ enter: true });
+  });
+  on(board, 'pointerover', '.canto', (e, el) => { if (e.pointerType === 'mouse') open(el); });
+  on(board, 'focusin', '.canto', (e, el) => { if (el.matches(':focus-visible')) open(el); });
   // En pantallas táctiles el primer toque abre y el segundo lleva al libro.
-  box.addEventListener('click', (e) => {
-    const el = e.target.closest('.rusa-libro');
+  board.addEventListener('click', (e) => {
+    const el = e.target.closest('.canto');
     if (el && !el.classList.contains('abierto')) { e.preventDefault(); e.stopPropagation(); open(el); }
   }, true);
-  return () => seen.disconnect();
+  return () => { seen.disconnect(); ro.disconnect(); };
 }
 
 /** Recomendaciones a partir de la última lectura que gustó: libros que provocan lo mismo. */
@@ -264,10 +294,10 @@ export default {
   html() {
     const day = Math.floor(Date.now() / 864e5);
     const first = EMOTIONS[(day * 5) % (EMOTIONS.length - 1)].id;
-    return nook() + nowReading() + forYou() + feelings(first) + russianShelf() + because() + firstTime();
+    return nook() + nowReading() + forYou() + feelings(first) + bookcase() + because() + firstTime();
   },
   mount(root, _, ctx) {
-    const stops = [mountNook($('.rincon', root), ctx), mountFeelings($('.sentir', root)), mountShelf($('.rusa', root))];
+    const stops = [mountNook($('.rincon', root), ctx), mountFeelings($('.sentir', root)), mountShelf($('.estanterias', root))];
     const demo = $('[data-ejemplo]', root);
     if (demo) demo.onclick = async () => { await store.enterDemo(); ctx.go('#/biblioteca'); };
     return () => stops.forEach((fn) => fn());

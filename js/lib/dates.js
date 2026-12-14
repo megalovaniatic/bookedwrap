@@ -35,3 +35,6 @@ export function ago(s) {
   const days = span(s, today()) - 1;
   return days <= 0 ? 'hoy' : days === 1 ? 'ayer' : `hace ${days} días`;
 }
+
+/** Los años de un libro: los negativos son antes de Cristo. */
+export const yearText = (y) => (y < 0 ? `${-y} a. C.` : String(y));
