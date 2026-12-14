@@ -58,24 +58,15 @@ function opening(r) {
 
 // ── 2. Minutos ───────────────────────────────────────────────────
 function minutes(r) {
-  const hours = r.minutes / 60;
-  const days = Math.floor(hours / 24);
-  const rest = Math.round(hours - days * 24);
-  const long = days ? `${plural(days, 'día', 'días')}${rest ? ` y ${plural(rest, 'hora', 'horas')}` : ''}` : hours < 1.5 ? 'alrededor de una hora' : `unas ${num(hours)} horas`;
   const s = num(r.minutes);
-  const size = sizeFor(s, W - M * 2, 430);
-  const films = r.minutes / 682; // las tres de El señor de los anillos, en versión extendida
-  const joke = films >= 1.95 ? `Da para ver El señor de los anillos entero, en versión extendida, unas ${num(films)} veces.`
-    : r.minutes >= 600 ? 'Lo que otra gente ha pasado buscando qué serie ver.' : 'Poco a poco. Hay siestas más largas.';
-  const y = 1010;
-  return card(r, 'minutos', { bg: rosa, say: `Has pasado unos ${s} minutos leyendo: ${long}.` },
-    halftone(rojo, 0, 0, W, 620, 46, { from: 0.95, to: 0.06 })
-    + move('gira', 0, rings(W - 190, 430, [330, 248, 166, 84], [negro, rosa, negro, rojo]))
-    + move('sube', 1, text('Has leído unos', M, y - size * 0.84, 74, { weight: 600 }))
+  const size = sizeFor(s, W - M * 2, 470);
+  const y = 1400;
+  return card(r, 'minutos', { bg: rosa, say: `Has leído unos ${s} minutos.` },
+    halftone(rojo, 0, 0, W, 900, 46, { from: 0.95, to: 0.06 })
+    + move('gira', 0, rings(W - 250, 520, [440, 330, 220, 110], [negro, rosa, negro, rojo]))
+    + move('sube', 1, text('Has leído unos', M, y - size * 0.84, 84, { weight: 600 }))
     + move('sube', 2, text(s, M - size * 0.03, y, size, { fill: negro, more: `data-cuenta="${r.minutes}"` }))
-    + move('sube', 3, text('minutos', M, y + 148, 168, { fill: rojo }))
-    + move('izquierda', 5, pill(days ? `Son ${long}` : first(long), M, y + 218, 52, { bg: negro, ink: nieve }))
-    + para(joke, M, y + 420, 50, 820, { i: 7 }).svg);
+    + move('sube', 3, text('minutos', M, y + 190, 220, { fill: rojo })));
 }
 
 // ── 3. Libros terminados ─────────────────────────────────────────
