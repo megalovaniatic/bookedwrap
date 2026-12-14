@@ -1,9 +1,9 @@
 // Vuelve a crear los archivos del logo (img/*.svg) a partir de js/ui/logo.js: node tools/logos.mjs
 import { writeFile } from 'node:fs/promises';
-import { STAR, KREMLIN, NAME } from '../js/ui/logo.js';
+import { STAR, kremlinMark, NAME } from '../js/ui/logo.js';
 
 const RED = '#d90429', BLACK = '#140b0c', BONE = '#f3eee4';
-const mark = (fill, star = fill) => `<path fill="${star}" d="${STAR}"/><path fill="${fill}" fill-rule="evenodd" d="${KREMLIN}"/>`;
+const mark = (fill, star = fill) => `<path fill="${star}" d="${STAR}"/><g fill="${fill}">${kremlinMark('cupulas')}</g>`;
 const name = (letters, moons) => `<path fill="${letters}" d="${NAME.letters}"/>${NAME.moons.map(([x, y, r]) => `<circle fill="${moons}" cx="${x}" cy="${y}" r="${r}"/>`).join('')}`;
 const svg = (box, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${body}</svg>\n`;
 const whole = (icon, letters, moons) => svg(`0 0 ${150 + Math.ceil(NAME.width)} 120`, `${mark(icon)}<g transform="translate(150 ${120 - NAME.height})">${name(letters, moons)}</g>`);

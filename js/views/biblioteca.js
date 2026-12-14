@@ -3,7 +3,8 @@ import { EMOTION } from '../data/tags.js';
 import { $, $$, on, esc, clamp, debounce, num, plural, reduced } from '../lib/dom.js';
 import { MONTHS, ago, longDate, range, today } from '../lib/dates.js';
 import { cover, gold, rating, spine, spineWidth, volume } from '../ui/book.js';
-import { chandelier, crest, enfilade, furnish, pilaster } from '../ui/palacio.js';
+import { crest, furnish } from '../ui/palacio.js';
+import { DECOR, dress } from '../ui/decorados.js';
 import { setClock } from '../ui/scene.js';
 import { trinket, trinketBox } from '../ui/trinkets.js';
 import * as store from '../store.js';
@@ -13,9 +14,11 @@ const SORTS = [['fecha', 'Lo último leído'], ['nota', 'Mejor nota'], ['titulo'
 
 // Cómo se mira la biblioteca se recuerda entre visitas.
 const VIEW = 'booked.vista';
-const prefs = { look: 'lomos', sort: 'fecha', emotion: '' };
+const prefs = { look: 'lomos', sort: 'fecha', decor: 'palacio', emotion: '' };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(VIEW))); } catch { /* se usa lo de siempre */ }
-const remember = () => { try { localStorage.setItem(VIEW, JSON.stringify({ look: prefs.look, sort: prefs.sort })); } catch { /* da igual */ } };
+if (!Object.hasOwn(DECOR, prefs.decor)) prefs.decor = 'palacio';
+const decor = () => DECOR[prefs.decor];
+const remember = () => { try { localStorage.setItem(VIEW, JSON.stringify({ look: prefs.look, sort: prefs.sort, decor: prefs.decor })); } catch { /* da igual */ } };
 
 // ── Qué hay en cada pestaña ──────────────────────────────────────
 const surname = (a) => a.split(' ').at(-1);
@@ -94,7 +97,7 @@ function shelves(items, { width, height, seed, ladder }) {
     group.used += w;
   });
   if (group) turn();
-  const next = trinketBox(seed);
+  const next = trinketBox(seed, decor().things ?? undefined);
   return rows.map((r, i) => {
     const climb = ladder && i === rows.length - 1 && width - r.used > height * 0.6;
     let free = width - r.used - (climb ? height * 0.56 : 0);
@@ -110,7 +113,7 @@ const frame = (x, i) => `<li style="--i:${i % 14}"><a class="cuadro" href="#/lib
 // ── Lo que estás leyendo, en su hornacina ────────────────────────
 const onTheGo = (items) => items.map((x) => `
   <article class="hornacina">
-    <a class="hornacina-hueco" href="#/libro/${x.book.id}" aria-label="${esc(x.book.title)}">${crest()}<span class="hornacina-arco"></span>${volume(x.book)}${trinket('vela')}</a>
+    <a class="hornacina-hueco" href="#/libro/${x.book.id}" aria-label="${esc(x.book.title)}">${crest()}<span class="hornacina-arco"></span>${volume(x.book)}${trinket(decor().piece)}</a>
     <div class="hornacina-texto"><h2 class="titulo">${esc(x.book.title)}</h2><p class="entradilla">${esc(x.book.author)}</p>
       <p>${x.start ? `Lo empezaste el ${longDate(x.start, { year: false })}, ${ago(x.start)}.` : ''}</p>
       <label class="marcapaginas" style="--leido:${x.page && x.book.pages ? Math.min(1, x.page / x.book.pages).toFixed(3) : 0}"><span>Voy por la página</span><input type="number" min="1" max="${x.book.pages ?? 20000}" inputmode="numeric" value="${x.page ?? ''}" data-pagina="${x.book.id}">${x.book.pages ? `<span>de ${num(x.book.pages)}</span>` : ''}<i></i></label>
@@ -122,9 +125,12 @@ const EMPTY = {
   leyendo: ['No estás leyendo nada', 'Busca un libro y pulsa «Lo estoy leyendo». Aquí sabrás cuántos días llevas con él.', '<a class="btn" href="#/buscar">Buscar un libro</a>', ['gato', 'candelabro'], ['samovar', 'globo']],
   'por-leer': ['No tienes nada pendiente', 'Guarda aquí los libros que te recomienden antes de que se te olviden.', '<a class="btn" href="#/buscar">Buscar un libro</a>', ['matrioska', 'globo'], ['vela', 'escalera']],
 };
-const empty = ([title, text, act, left, right]) => `<div class="balda vitrina"><div class="vitrina-lado">${left.map(trinket).join('')}</div>
+const empty = ([title, text, act, left, right]) => {
+  if (decor().things) ({ left, right } = decor());
+  return `<div class="balda vitrina"><div class="vitrina-lado">${left.map(trinket).join('')}</div>
   <div class="vitrina-texto"><h2 class="titulo">${title}</h2><p class="entradilla">${text}</p><p class="acciones">${act}</p></div>
   <div class="vitrina-lado">${right.map(trinket).join('')}</div></div>`;
+};
 
 // ── La sala ──────────────────────────────────────────────────────
 const rooms = new WeakMap(); // cada página sabe cómo cambiar de estantería
@@ -133,8 +139,8 @@ export default {
   title: 'Biblioteca',
   html: () => {
     furnish();
-    return `<div class="palacio">
-      <div class="cornisa"></div>${pilaster('izquierda')}${pilaster('derecha')}
+    return `<div class="palacio" data-decorado="${prefs.decor}">
+      <div class="cornisa"></div><div class="pilastras"></div>
       <header class="salon">
         <div class="salon-texto">
           <div class="salon-titulo"><h1 data-ajusta data-lineas="1" data-lineas-movil="2" data-lh="1.02" data-max="104">Tu biblioteca</h1></div>
@@ -142,7 +148,7 @@ export default {
           <nav class="pestanas" aria-label="Estanterías">${TABS.map(([id, name]) => `<a href="#/biblioteca${id === 'leidos' ? '' : `/${id}`}" data-estante="${id}">${name} <span></span></a>`).join('')}</nav>
         </div>
         <div class="salon-arana" aria-hidden="true"></div>
-        <div class="salon-puerta" aria-hidden="true">${enfilade()}</div>
+        <div class="salon-puerta" aria-hidden="true"></div>
       </header>
       <div class="mueble">
         <div class="friso"></div>
@@ -162,14 +168,20 @@ export default {
     let width = 0;
     prefs.emotion = '';
 
+    const decorate = () => {
+      const look = dress(palace, prefs.decor);
+      $('.pilastras', root).innerHTML = look.posts('izquierda') + look.posts('derecha');
+      $('.salon-puerta', root).innerHTML = look.view();
+    };
     const paintHall = () => {
-      const { total, lit, text } = lights();
+      const { total, lit, text: said } = lights();
+      const text = decor().bulbs ? said.replace(/velas/g, 'bombillas').replace(/vela/g, 'bombilla').replace('la araña', 'la lámpara') : prefs.decor === 'academia' ? said.replace('la araña', 'la lámpara') : said;
       $('.salon-nota', root).textContent = `${summary()} ${text}`;
       const lamp = $('.salon-arana', root);
-      const key = `${lit}/${total}`;
+      const key = `${prefs.decor} ${lit}/${total}`;
       if (lamp.dataset.velas !== key) {
         lamp.dataset.velas = key;
-        lamp.innerHTML = chandelier(lit, total);
+        lamp.innerHTML = decor().lamp(lit, total);
         palace.style.setProperty('--llama', (lit / total).toFixed(2));
       }
       for (const a of $$('[data-estante]', root)) {
@@ -178,12 +190,13 @@ export default {
       }
     };
     const paintTools = () => {
-      if (!count[tab]() || tab === 'leyendo') { tools.innerHTML = ''; return; }
       const felt = [...new Set(store.reads().flatMap((r) => r.emotions))].sort((a, b) => EMOTION[a].name.localeCompare(EMOTION[b].name, 'es'));
-      const select = (name, label, options, value) => `<label class="orden"><span class="oculto">${label}</span><select name="${name}">${options.map(([id, text]) => `<option value="${id}" ${id === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>`;
-      tools.innerHTML = `${tab === 'leidos' ? select('sort', 'Ordenar por', SORTS, prefs.sort) + (felt.length > 1 ? select('emotion', 'Filtrar por emoción', [['', 'Cualquier emoción'], ...felt.map((id) => [id, EMOTION[id].name])], prefs.emotion) : '') : ''}
+      const select = (name, label, options, value, cls = '') => `<label class="orden ${cls}"><span class="oculto">${label}</span><select name="${name}">${options.map(([id, text]) => `<option value="${id}" ${id === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>`;
+      const books = count[tab]() > 0 && tab !== 'leyendo';
+      tools.innerHTML = `${books && tab === 'leidos' ? select('sort', 'Ordenar por', SORTS, prefs.sort) + (felt.length > 1 ? select('emotion', 'Filtrar por emoción', [['', 'Cualquier emoción'], ...felt.map((id) => [id, EMOTION[id].name])], prefs.emotion) : '') : ''}
+        ${select('decor', 'Aspecto de la biblioteca', Object.entries(DECOR).map(([id, d]) => [id, d.name]), prefs.decor, 'decorado')}
         <p class="friso-cartela" aria-hidden="true"></p>
-        <div class="mirar" role="group" aria-label="Cómo verlos">${[['lomos', 'Lomos'], ['portadas', 'Portadas']].map(([id, name]) => `<button type="button" data-mirar="${id}" aria-pressed="${id === prefs.look}">${name}</button>`).join('')}</div>`;
+        ${books ? `<div class="mirar" role="group" aria-label="Cómo verlos">${[['lomos', 'Lomos'], ['portadas', 'Portadas']].map(([id, name]) => `<button type="button" data-mirar="${id}" aria-pressed="${id === prefs.look}">${name}</button>`).join('')}</div>` : ''}`;
     };
     const paint = ({ calm = false } = {}) => {
       const items = entries(tab);
@@ -196,7 +209,7 @@ export default {
         const height = Math.round(clamp(innerHeight * 0.36, innerWidth < 1000 ? 216 : 250, 380));
         const pad = innerWidth < 1000 ? 12 : 40;
         box.style.setProperty('--balda', `${height}px`);
-        box.innerHTML = shelves(items, { width: width - pad, height, seed: tab, ladder: tab === 'por-leer' });
+        box.innerHTML = shelves(items, { width: width - pad, height, seed: tab, ladder: tab === 'por-leer' && decor().ladder !== false });
       }
       if (!items.length || tab === 'leyendo') box.style.removeProperty('--balda');
       setClock(box);
@@ -215,15 +228,15 @@ export default {
       if (step) { // se cruza una puerta de la enfilada, hacia delante o hacia atrás
         prefs.emotion = '';
         const door = $('.enfilada-fondo', root);
-        door.classList.remove('pasa', 'vuelve');
-        door.getBoundingClientRect();
-        door.classList.add(step > 0 ? 'pasa' : 'vuelve');
+        door?.classList.remove('pasa', 'vuelve');
+        door?.getBoundingClientRect();
+        door?.classList.add(step > 0 ? 'pasa' : 'vuelve');
       }
       all();
     });
 
     on(tools, 'click', '[data-mirar]', (e, el) => { prefs.look = el.dataset.mirar; remember(); $$('[data-mirar]', tools).forEach((b) => b.setAttribute('aria-pressed', String(b === el))); paint(); });
-    on(tools, 'change', 'select', (e, el) => { prefs[el.name] = el.value; remember(); paint(); });
+    on(tools, 'change', 'select', (e, el) => { prefs[el.name] = el.value; remember(); if (el.name === 'decor') { decorate(); all(); $('[name="decor"]', tools).focus(); } else paint(); });
     on(box, 'click', '[data-dejar]', (e, el) => { store.setShelf(store.book(el.dataset.dejar), null); all(); });
     on(box, 'click', '[data-ejemplo]', async () => { await store.enterDemo(); all(); });
     on(box, 'click', '.huevo-boton', (e, el) => el.setAttribute('aria-expanded', String(el.getAttribute('aria-expanded') !== 'true')));
@@ -232,6 +245,7 @@ export default {
     for (const type of ['pointerover', 'focusin']) box.addEventListener(type, tell);
     box.addEventListener('pointerleave', tell);
 
+    decorate();
     all({ calm: reduced() });
     const ro = new ResizeObserver(debounce(() => { if (box.isConnected && width && box.clientWidth !== width && $('.canto', box)) paint({ calm: true }); }, 120));
     ro.observe(box);

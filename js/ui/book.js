@@ -6,8 +6,9 @@ import { clamp, dec, esc } from '../lib/dom.js';
 import { widthAt100 } from '../lib/type.js';
 
 // La casa encuaderna todo en piel roja; cada libro tiene siempre el mismo tinte.
-const LEATHER = ['#7c0d1e', '#8f1325', '#660916', '#991a2a', '#580b16', '#82151b'];
-export const leather = (id) => LEATHER[hash(id) % LEATHER.length];
+const LEATHER = ['#7c0d1e', '#b3152f', '#3d0a14', '#8c3a1e', '#5c0a20', '#9c1b22'];
+const tone = (id) => hash(id) % LEATHER.length; // los otros aspectos de la biblioteca tiñen por este número
+export const leather = (id) => LEATHER[tone(id)];
 const ratioOf = (b) => b.ratio ?? 0.66;
 /** Ancho de las letras de pan de oro, a 100 px. */
 export const gold = (text) => widthAt100(text, 600, -0.005) * 1.03;
@@ -21,7 +22,7 @@ export function cover(b, { size = 'M', lazy = true } = {}) {
   const src = coverURL(b.cover, size);
   // Debajo siempre está la tapa de la casa: se ve mientras llega la portada, y se queda si no llega.
   const inner = homemade(b.title, b.author, b.id) + (src ? `<img src="${esc(src)}" alt="" decoding="async" draggable="false" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>` : '');
-  return `<span class="portada" style="--cuero:${leather(b.id)};--ratio:${ratioOf(b)}">${inner}</span>`;
+  return `<span class="portada" data-tono="${tone(b.id)}" style="--cuero:${leather(b.id)};--ratio:${ratioOf(b)}">${inner}</span>`;
 }
 
 // Open Library contesta con una imagen de un píxel cuando le falta la portada.
@@ -95,7 +96,7 @@ export function binding(b, { width = spineWidth(b), height, iron }) {
 }
 export function spine(b, { emotions = [], href, label, i = 0, height = 320 } = {}) {
   const s = binding(b, { height, iron: EMOTION[emotions[0]]?.motif });
-  return `<a class="${s.cls}" href="${esc(href ?? `#/libro/${b.id}`)}" aria-label="${esc(label ?? `${b.title}, de ${b.author}`)}" style="${s.vars};--i:${i};--alto:${height}px">${s.html}</a>`;
+  return `<a class="${s.cls}" href="${esc(href ?? `#/libro/${b.id}`)}" aria-label="${esc(label ?? `${b.title}, de ${b.author}`)}" data-tono="${tone(b.id)}" style="${s.vars};--i:${i};--alto:${height}px">${s.html}</a>`;
 }
 
 // ── Nota: cinco discos, con medios ───────────────────────────────

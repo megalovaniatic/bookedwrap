@@ -117,7 +117,7 @@ export class Gilt {
 }
 const mirror = (body, w) => `${body}<g transform="matrix(-1 0 0 1 ${w} 0)">${body}</g>`;
 export const svg = (w, h, cls, body, more = '') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false" ${more}>${body}</svg>`;
-const asURL = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`)}")`;
+export const asURL = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`)}")`;
 
 export const rect = (fill, x, y, w, h, more = '') => `<path fill="${fill}" d="M${r1(x)} ${r1(y)}h${r1(w)}v${r1(h)}h${r1(-w)}z" ${more}/>`;
 export const poly = (fill, pts, more = '') => `<path fill="${fill}" d="M${pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L')}z" ${more}/>`;

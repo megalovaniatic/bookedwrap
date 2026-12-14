@@ -1,6 +1,7 @@
 // Los objetos que acaban viviendo entre los libros de cualquier estantería.
 import { seeded } from '../motifs.js';
 import { TREASURES } from './tesoros.js';
+import { THINGS } from './objetos.js';
 
 const svg = (w, h, name, body) => `<svg class="cachivache cachivache-${name}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
 const C = { rojo: '#d90429', hondo: '#a8061f', granate: '#7a0a1e', noche: '#140b0c', ciruela: '#140b0c', niebla: '#cbc0ac', blanco: '#fffdf8', rosa: '#f0c9bb', luz: '#ffe3b8', humo: '#140b0c' };
@@ -39,7 +40,7 @@ const made = new Map();
 /** Un objeto por su nombre. El huevo se puede abrir. */
 export function trinket(name) {
   if (!made.has(name)) {
-    const body = TRINKETS[name] ?? TREASURES[name]();
+    const body = TRINKETS[name] ?? (TREASURES[name] ?? THINGS[name])();
     made.set(name, name === 'huevo' ? `<button class="huevo-boton" type="button" aria-label="Abrir el huevo" aria-expanded="false">${body}</button>` : body);
   }
   return made.get(name);
@@ -47,9 +48,9 @@ export function trinket(name) {
 
 const NAMES = ['busto', 'samovar', 'huevo', 'gato', 'candelabro', 'matrioska', 'reloj', 'bola', 'globo', 'vela'];
 /** Baraja los objetos: los mismos para la misma semilla, sin repetir hasta que se acaban. */
-export function trinketBox(seed) {
+export function trinketBox(seed, names = NAMES) {
   const rnd = seeded(`trastos-${seed}`);
-  const order = NAMES.map((name) => [rnd(), name]).sort((a, b) => a[0] - b[0]).map(([, name]) => name);
+  const order = names.map((name) => [rnd(), name]).sort((a, b) => a[0] - b[0]).map(([, name]) => name);
   let i = 0;
   return () => trinket(order[i++ % order.length]);
 }

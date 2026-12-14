@@ -7,6 +7,7 @@
   --pan-de-oro: linear-gradient(176deg, #d9a94f 0%, #fff0c2 13%, #dcae57 26%, #f6dd9b 41%, #d3a149 54%, #fff3cc 67%, #dcae57 81%, #f3d68e 100%);
   --redondez: linear-gradient(90deg, rgb(24 2 6 / .62) 0%, rgb(255 178 150 / .2) 17%, rgb(255 178 150 / .06) 34%, rgb(24 2 6 / .06) 58%, rgb(24 2 6 / .62) 100%);
   --nervio: linear-gradient(rgb(24 2 6 / .5) 0 1px, #dcae57 1px 2.500px, rgb(255 178 150 / .28) 2.500px 5px, rgb(24 2 6 / .2) 5px 8.500px, #dcae57 8.500px 10px, rgb(24 2 6 / .55) 10px 12px);
+  --oro-raya: linear-gradient(#dcae57, #dcae57);
   --filete: linear-gradient(#dcae57 0 1.500px, transparent 1.500px 4px, #dcae57 4px 5px);
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .01 0 0 0 0 .02 0 0 0 -1.3 .82'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
@@ -86,23 +87,44 @@
 .canto {
   position: relative; isolation: isolate; display: grid; grid-template-rows: 58px minmax(0, 1fr) 34px 44px; justify-items: center; align-items: center;
   width: var(--ancho); height: var(--alto); flex: none; overflow: hidden; text-align: center; text-decoration: none; transform-origin: bottom;
-  background: var(--redondez), var(--grano), var(--cuero); border-radius: 2px 2px 0 0; transition: translate .45s var(--rebote), filter .45s;
+  background: var(--bulto), var(--grano), var(--cuero); border-radius: 50% 50% 0 0 / 7px 7px 0 0; transition: translate .45s var(--rebote), filter .45s;
+}
+/* El volumen del lomo: se redondea hacia dentro, tiene el brillo a la izquierda y el surco de la bisagra a cada lado. */
+:root {
+  --bulto:
+    linear-gradient(90deg, rgb(14 1 4 / .8) 0, rgb(14 1 4 / .5) 2px, rgb(255 206 180 / .3) 4px, transparent 8px, transparent calc(100% - 8px), rgb(255 206 180 / .12) calc(100% - 5px), rgb(14 1 4 / .7) calc(100% - 2px), rgb(14 1 4 / .9) 100%),
+    linear-gradient(90deg, rgb(14 1 4 / .66) 0%, rgb(14 1 4 / .22) 11%, rgb(255 214 190 / .16) 22%, rgb(255 226 206 / .34) 30%, rgb(255 214 190 / .13) 39%, transparent 52%, rgb(14 1 4 / .26) 72%, rgb(14 1 4 / .72) 100%),
+    linear-gradient(rgb(255 214 190 / .2) 0, transparent 14px, transparent 72%, rgb(14 1 4 / .42) 100%);
+  /* Un nervio: cordel forrado de piel, con luz arriba, sombra abajo y la que arroja sobre el lomo. */
+  --relieve: linear-gradient(rgb(14 1 4 / .34) 0, rgb(14 1 4 / .5) 2px, rgb(255 222 200 / .5) 3px, rgb(255 206 180 / .3) 5px, rgb(255 206 180 / .04) 8px, rgb(14 1 4 / .38) 11px, rgb(14 1 4 / .78) 13px, rgb(14 1 4 / .42) 15px, transparent 20px);
 }
 .canto:hover, .canto:focus-visible { translate: 0 -16px; filter: brightness(1.13); }
 .canto:focus-visible { outline: 3px solid var(--nieve); outline-offset: -4px; }
 .canto .emblema { width: 24px; height: 24px; margin-top: 2px; color: var(--oro-claro); --acento: var(--oro); }
 .canto-titulo { align-self: stretch; justify-self: stretch; display: grid; place-items: center; padding: 0 7px; font-weight: 600; font-size: var(--cuerpo); line-height: 1.1; letter-spacing: -.01em; }
 .canto-titulo > span { text-wrap: balance; padding-bottom: .1em; }
+.canto :is(.canto-titulo > span, .canto-autor, .emblema) { filter: drop-shadow(0 1.500px .5px rgb(14 1 4 / .75)); } /* el hierro hunde el oro */
 .canto-autor { font-size: var(--firma); font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .canto::before { content: ''; position: absolute; inset: 0; z-index: -1; background-repeat: no-repeat; }
-.canto::after { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: repeating-linear-gradient(90deg, #f3d68e 0 2px, var(--granate) 2px 4px); } /* cabezada */
-/* Cuatro maneras de dorar un lomo. */
-.canto-nervios::before { background-image: var(--nervio), var(--nervio), var(--nervio); background-size: 100% 12px; background-position: 0 50px, 0 calc(100% - 34px), 0 calc(100% - 8px); }
-.canto-filetes::before { background-image: var(--filete), var(--filete), var(--filete), var(--filete); background-size: 100% 5px; background-position: 0 10px, 0 54px, 0 calc(100% - 34px), 0 calc(100% - 10px); }
-.canto-tejuelo::before { background-image: var(--filete), var(--filete), var(--filete), linear-gradient(90deg, rgb(255 178 150 / .1), transparent 40%, rgb(0 0 0 / .3)), linear-gradient(#21060a, #21060a); background-size: 100% 5px, 100% 5px, 100% 5px, 100% calc(100% - 141px), 100% calc(100% - 141px); background-position: 0 54px, 0 calc(100% - 78px), 0 calc(100% - 34px), 0 59px, 0 59px; }
+.canto::after { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, rgb(14 1 4 / .7), transparent 30%, transparent 55%, rgb(14 1 4 / .75)), repeating-linear-gradient(90deg, #f3d68e 0 2px, var(--granate) 2px 4px); box-shadow: 0 2px 3px rgb(14 1 4 / .55); } /* cabezada */
+/* Cuatro maneras de dorar un lomo. Los nervios van siempre; cambia dónde cae el oro. */
+.canto::before { background-image: var(--relieve), var(--relieve), var(--relieve); background-size: 100% 20px; background-position: 0 48px, 0 calc(100% - 26px), 0 calc(100% + 8px); }
+.canto-nervios::before { /* oro a los dos lados de cada nervio */
+  background-image: var(--oro-raya), var(--oro-raya), var(--oro-raya), var(--oro-raya), var(--relieve), var(--relieve), var(--relieve);
+  background-size: 100% 1.500px, 100% 1.500px, 100% 1.500px, 100% 1.500px, 100% 20px, 100% 20px, 100% 20px;
+  background-position: 0 46px, 0 67px, 0 calc(100% - 47px), 0 calc(100% - 25px), 0 48px, 0 calc(100% - 26px), 0 calc(100% + 8px);
+}
+.canto-filetes::before {
+  background-image: var(--filete), var(--relieve), var(--filete), var(--relieve), var(--filete);
+  background-size: 100% 5px, 100% 20px, 100% 5px, 100% 20px, 100% 5px; background-position: 0 11px, 0 48px, 0 calc(100% - 47px), 0 calc(100% - 26px), 0 calc(100% - 7px);
+}
+.canto-tejuelo .canto-titulo { /* etiqueta de otra piel, pegada encima */
+  background: linear-gradient(var(--oro-claro) 0 1.500px, transparent 1.500px 4px, #dcae57 4px 5px, transparent 5px calc(100% - 5px), #dcae57 calc(100% - 5px) calc(100% - 4px), transparent calc(100% - 4px) calc(100% - 1.500px), var(--oro-claro) calc(100% - 1.500px)), var(--bulto), var(--grano), var(--etiqueta, #2a080d);
+  margin: 12px 0 8px; box-shadow: 0 2px 4px rgb(14 1 4 / .6);
+}
 .canto-rombos::before {
-  background-image: var(--nervio), var(--nervio), repeating-linear-gradient(45deg, rgb(237 202 128 / .75) 0 1px, transparent 1px 8px), repeating-linear-gradient(-45deg, rgb(237 202 128 / .75) 0 1px, transparent 1px 8px);
-  background-size: 100% 12px, 100% 12px, 100% 27px, 100% 27px; background-position: 0 50px, 0 calc(100% - 32px), 0 calc(100% - 5px), 0 calc(100% - 5px);
+  background-image: var(--relieve), var(--relieve), linear-gradient(90deg, rgb(14 1 4 / .7), transparent 30%, transparent 55%, rgb(14 1 4 / .75)), repeating-linear-gradient(45deg, rgb(237 202 128 / .6) 0 1px, transparent 1px 8px), repeating-linear-gradient(-45deg, rgb(237 202 128 / .6) 0 1px, transparent 1px 8px);
+  background-size: 100% 20px, 100% 20px, 100% 22px, 100% 22px, 100% 22px; background-position: 0 48px, 0 calc(100% - 26px), 0 100%, 0 100%, 0 100%;
 }
 
 /* ── Nota en discos ───────────────────────────────────────── */
