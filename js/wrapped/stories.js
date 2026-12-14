@@ -5,7 +5,6 @@ import { span, today } from '../lib/dates.js';
 import { hash } from '../motifs.js';
 import { PORTRAITS } from '../portraits.js';
 import { leather } from '../ui/book.js';
-import { standing } from '../levels.js';
 import { C, H, M, W, checker, clip, disc, emblem, halftone, icon, jacket, jacketHeight, lying, moons, move, para, path, pill, rays, rect, rings, sizeFor, sticker, tape, text, title, uid, widthOf, wordmark } from './draw.js';
 
 const { rojo, negro, hueso, nieve, rosa, granate, oro } = C;
@@ -65,10 +64,9 @@ function minutes(r) {
   const long = days ? `${plural(days, 'día', 'días')}${rest ? ` y ${plural(rest, 'hora', 'horas')}` : ''}` : hours < 1.5 ? 'alrededor de una hora' : `unas ${num(hours)} horas`;
   const s = num(r.minutes);
   const size = sizeFor(s, W - M * 2, 430);
-  const train = r.minutes / (7 * 24 * 60); // el Transiberiano tarda unos siete días
-  const joke = train >= 1 ? `Es el Transiberiano entero, de Moscú a Vladivostok, ${train >= 1.5 ? `${dec(train)} veces` : 'sin levantar la vista'}.`
-    : r.minutes >= 2400 ? `El Transiberiano tarda siete días. Te has quedado leyendo en la litera hasta el kilómetro ${num(train * 9289)}.`
-      : r.minutes >= 600 ? 'Lo que otra gente ha pasado buscando qué serie ver.' : 'Poco a poco. Oblómov tarda lo mismo en salir de la cama.';
+  const films = r.minutes / 682; // las tres de El señor de los anillos, en versión extendida
+  const joke = films >= 1.95 ? `Da para ver El señor de los anillos entero, en versión extendida, unas ${num(films)} veces.`
+    : r.minutes >= 600 ? 'Lo que otra gente ha pasado buscando qué serie ver.' : 'Poco a poco. Hay siestas más largas.';
   const y = 1010;
   return card(r, 'minutos', { bg: rosa, say: `Has pasado unos ${s} minutos leyendo: ${long}.` },
     halftone(rojo, 0, 0, W, 620, 46, { from: 0.95, to: 0.06 })
@@ -93,7 +91,7 @@ function finished(r) {
   const few = n <= 4 && (() => { // con pocos, mejor sus portadas que una torre bajita
     const w = [470, 440, 380, 350][n - 1];
     const gap = n > 1 ? (W - M * 2 - w) / (n - 1) : 0;
-    return r.done.map((x, i) => { const jh = jacketHeight(x.book, w); return move('cae', i * 2, jacket(x.book, n > 1 ? M + i * gap : MID - w / 2, floor - jh - 40 - (i % 2 ? 130 : 0), w, { turn: n > 1 ? [-5, 4, -3, 5][i] : 4, drop: 18 })); }).join('');
+    return r.done.map((x, i) => { const jh = jacketHeight(x.book, w); return move('cae', i * 2, jacket(x.book, n > 1 ? M + i * gap : MID - w / 2, floor - jh - 40 - (i % 2 ? 60 : 0), w, { turn: n > 1 ? [-5, 4, -3, 5][i] : 4, drop: 18 })); }).join('');
   })();
   const pile = few || shown.map((x, i) => {
     const h = widths[i] * k;
@@ -111,7 +109,7 @@ function finished(r) {
     + pile + rect(negro, 0, floor, W, 18));
 }
 
-// ── 4. Páginas: el año es una muralla; el mes, un calendario de lunas ──
+// ── 4. Páginas: el año es una balda; el mes, un calendario de lunas ──
 function wall(r) {
   const s = num(r.pages);
   const size = sizeFor(s, 800, 330);
@@ -119,24 +117,25 @@ function wall(r) {
   const base = 1600;
   const step = W / 12;
   const best = r.bars.findIndex((b) => b.pages === max);
-  const war = r.pages / 1225;
-  const towers = r.bars.map((b, i) => {
-    const h = 70 + (b.pages / max) * 490;
-    const x = i * step;
-    const w = step - 10;
-    const ink = i === best ? rojo : negro;
-    const star = `M${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((q) => { const a = (q * 36 - 90) * Math.PI / 180; const rr = q % 2 ? 13 : 31; return `${(x + step / 2 + rr * Math.cos(a)).toFixed(1)} ${(base - h - 118 + rr * Math.sin(a)).toFixed(1)}`; }).join('L')}z`;
-    return move('brota', i * 0.5, path(ink, `M${x + 5} ${base}V${base - h}h${w}V${base}z M${x + 14} ${base - h - 6}L${x + step / 2} ${base - h - 96}L${x + step - 14} ${base - h - 6}z`)
-      + (i === best ? path(rosa, star) : '')
-      + (b.pages ? [0.2, 0.42, 0.64].filter((q) => h * (1 - q) > 90).map((q) => path(i === best ? nieve : '#ffdd9c', `M${x + step / 2 - 11} ${base - h + h * q + 40}v-24a11 11 0 0 1 22 0v24z`)).join('') : ''))
-      + move('sube', 6 + i * 0.3, text(THE[i].slice(0, 1).toUpperCase(), x + step / 2, base + 62, 42, { weight: 700, anchor: 'middle', fill: i === best ? rojo : nieve }));
+  const thick = Math.round(r.pages / 1100); // el Quijote, en una edición normal
+  const spines = r.bars.map((b, i) => { // doce tomos en una balda, uno por mes
+    const h = 90 + (b.pages / max) * 520;
+    const x = i * step + 4;
+    const w = step - 8;
+    const y = base - h;
+    const top = i === best;
+    const [ink, line] = top ? [rojo, nieve] : [[negro, rosa], [granate, hueso], [rosa, negro]][i % 3];
+    const ribbon = top ? path(rosa, `M${x + w / 2 - 17} ${y + 10}v-84l17 18l17 -18v84z`) : '';
+    return move('brota', i * 0.5, ribbon + rect(ink, x, y, w, h, 'rx="5"') + rect(line, x, y + 26, w, 7) + rect(line, x, y + 41, w, 3) + rect(line, x, base - 40, w, 7)
+      + (h > 260 ? disc(line, x + w / 2, y + 96, 17) : ''))
+      + move('sube', 6 + i * 0.3, text(THE[i].slice(0, 1).toUpperCase(), x + w / 2, base + 62, 42, { anchor: 'middle', fill: top ? rosa : nieve }));
   }).join('');
   return card(r, 'paginas', { bg: hueso, ink: nieve, moon: rojo, say: `Has leído ${s} páginas. El mes con más lectura fue ${THE[best]}.` },
     rect(negro, 0, base, W, H - base) + move('gira', 0, disc(rosa, 935, 640, 190))
     + move('sube', 1, text(s, M - size * 0.03, 200 + size * 0.74, size, { fill: rojo, more: `data-cuenta="${r.pages}"` }))
     + title('páginas', M, 225 + size * 0.76, { w: 700, h: 150, lines: 1, max: 150, i: 2 }).svg
-    + para(war >= 1 ? `Como leerte «Guerra y paz» ${war >= 1.95 ? `${dec(war)} veces` : 'de cabo a rabo'}. Tu mes más intenso: ${THE[best]}, con ${num(max)} páginas.` : `Tu mes más intenso: ${THE[best]}, con ${num(max)} páginas.`, M, 470 + size * 0.76, 44, 620, { i: 4 }).svg
-    + towers);
+    + para(thick >= 1 ? `Como leerte el Quijote ${thick > 1 ? `unas ${num(thick)} veces` : 'de cabo a rabo'}. Tu mes más intenso: ${THE[best]}, con ${num(max)} páginas.` : `Tu mes más intenso: ${THE[best]}, con ${num(max)} páginas.`, M, 470 + size * 0.76, 44, 620, { i: 4 }).svg
+    + spines);
 }
 function calendar(r) {
   const s = num(r.pages);
@@ -220,7 +219,7 @@ function feelings(r) {
   return card(r, 'emociones', { bg: granate, ink: nieve, moon: rosa, say: `Lo que más has sentido es ${list(r.emotions.slice(0, 3).map((e) => e.name.toLowerCase()))}.` },
     halftone('#8d1226', 0, 0, W, 1000, 54, { from: 0.15, to: 0.95 }) + move('gira', 0, disc(rojo, MID, 640, 400)) + move('late', 1, emblem(a.motif, MID, 640, 540, nieve, negro))
     + move('sube', 2, text('Sobre todo, has sentido', M, 1100, 56, { fill: rosa, weight: 600 })) + t.svg
-    + para(`${r.done.length > 1 ? `En ${num(a.n)} de tus ${num(r.done.length)} libros.` : 'Con un solo libro ha bastado.'}${others.length ? ' Y también:' : ''}`, M, t.bottom + 62, 46, 900, { fill: nieve, i: 4 }).svg
+    + para(`${r.done.length > 1 ? `En ${num(a.n)} de tus ${num(r.done.length)} libros.` : 'Con un solo libro ha bastado.'}${others.length ? ' Y también:' : ''}`, M, t.bottom + 74, 46, 900, { fill: nieve, i: 4 }).svg
     + others.map((e, i) => move('crece', 6 + i, `${rect(i ? rosa : negro, M + i * 466, 1510, 446, 160, 'rx="80"')}${emblem(e.motif, M + i * 466 + 86, 1590, 92, i ? negro : rosa, i ? rojo : nieve)}${text(e.name, M + i * 466 + 156, 1606, sizeFor(e.name, 250, 48, 600, -0.03), { fill: i ? negro : nieve, weight: 600, track: -0.03 })}`)).join(''));
 }
 
@@ -272,7 +271,7 @@ function age(r) {
   const s = String(r.born);
   const t = `${years}`;
   const size = sizeFor(t, 640, 620);
-  const era = r.born < 1800 ? 'Escribes con pluma y te escandaliza el café.' : r.born < 1880 ? 'Tienes corsé, dos duelos pendientes y opiniones sobre el samovar.' : r.born < 1930 ? 'Vas en tranvía, fumas en los entierros y el siglo te parece ruidoso.' : r.born < 1980 ? 'Todavía marcas los números con el dedo en la rueda.' : 'Tienes wifi, pero el corazón en papel.';
+  const era = r.born < 1800 ? 'Escribes con pluma y te escandaliza el café.' : r.born < 1880 ? 'Tienes corsé, dos duelos pendientes y opiniones sobre el ferrocarril.' : r.born < 1930 ? 'Vas en tranvía, fumas en los entierros y el siglo te parece ruidoso.' : r.born < 1980 ? 'Todavía marcas los números con el dedo en la rueda.' : 'Tienes wifi, pero el corazón en papel.';
   return card(r, 'edad', { bg: negro, ink: nieve, say: `Tu edad lectora es ${plural(years, 'año', 'años')}: la mitad de lo que has leído es de ${s} o antes.` },
     rays('#260a10', MID, 960, 1500, 26) + move('gira', 0, rings(MID, 880, [470, 390, 310], [rojo, negro, rojo]))
     + title('Tu edad lectora', M, 200, { h: 160, lines: 1, max: 150, fill: nieve, i: 1 }).svg
@@ -333,7 +332,7 @@ function character(r) {
     + move('sube', 0, rect(negro, 0, 170, W, 170) + text(r.month ? 'Este mes serías' : 'Este año serías', MID, 284, 92, { fill: nieve, anchor: 'middle' }))
     + move('voltea', 1, `<g transform="rotate(-2 ${MID} ${y + h / 2})">${rect(negro, x + 20, y + 20, w, h, 'rx="44"')}${rect(nieve, x, y, w, h, 'rx="44"')}${rect(negro, x + 34, y + 34, w - 68, 700, 'rx="24"')}
       ${rays(granate, MID, y + 384, 330, 20)}${icon(c.icon, MID - 250, y + 72, 500)}</g>`)
-    + rect(negro, 0, 1726, W, H - 1726) + t.svg + move('sube', 4, text(`de «${c.from}»`, x + 62, t.bottom + 46, 40, { weight: 500, track: -0.02, fill: '#685c54' }))
+    + rect(negro, 0, 1726, W, H - 1726) + t.svg + move('sube', 4, text(`de «${c.from}»`, x + 62, t.bottom + 46, sizeFor(`de «${c.from}»`, w - 130, 40, 500, -0.02), { weight: 500, track: -0.02, fill: '#685c54' }))
     + para(c.line, x + 62, t.bottom + 128, 42, w - 124, { i: 5, max: 4 }).svg);
 }
 
@@ -344,7 +343,7 @@ function novel(r) {
   const w = 720;
   const h = 1130;
   const face = { fill: oro, weight: 600, anchor: 'middle', w: w - 200 };
-  const t = title(r.novel.replace(/(?<=^|\s)(la|el|lo|en|al|y|a|los|las|de|del)\s/gi, '$1\u00a0'), x + 100, y + 190, { ...face, h: 440, lines: 4, max: 120, lh: 1.02, i: 2 });
+  const t = title(r.novel.replace(/(?<=^|\s)(la|el|lo|en|al|y|a|los|las|de|del|bajo)\s/gi, '$1\u00a0'), x + 100, y + 190, { ...face, h: 440, lines: 4, max: 120, lh: 1.02, i: 2 });
   const shade = uid('piel');
   const by = r.me.name || 'Ti';
   return card(r, 'novela', { bg: rosa, say: `Si ${r.month ? r.name : 'tu año'} fuera una novela se titularía «${r.novel}».` },
@@ -376,7 +375,7 @@ function summary(r) {
   const pages = num(r.pages);
   const jw = b ? Math.min(right - 60, 430 * Math.min(0.8, Math.max(0.56, b.ratio ?? 0.66))) : 0;
   return card(r, 'resumen', { bg: negro, ink: nieve, say: `Resumen: ${plural(r.done.length, 'libro', 'libros')}, ${pages} páginas y unos ${mins} minutos leyendo.${a ? ` Autor o autora: ${a.name}.` : ''}${g ? ` Género: ${g.name}.` : ''}` },
-    move('crece', 0, icon(r.me.icon, W - M - 150, 130, 150)) + head.svg + text(standing().title, M, 380, 42, { fill: rosa, weight: 600, track: -0.02 })
+    move('crece', 0, icon(r.me.icon, W - M - 150, 130, 150)) + head.svg + text('De tapa a tapa', M, 380, 42, { fill: rosa, weight: 600, track: -0.02 })
     + tile(rosa, M, 430, W - M * 2, 300, 1, label('minutos leyendo', M + 36, 690, negro) + text(mins, M + 30, 628, fit(mins, W - M * 2 - 80, 230), { fill: negro }))
     + tile(rojo, M, 746, left, 270, 2, label(r.done.length === 1 ? 'libro terminado' : 'libros terminados', M + 32, 980, nieve) + text(books, M + 26, 920, fit(books, left - 60, 190), { fill: nieve }))
     + tile(hueso, M, 1032, left, 270, 3, label('páginas', M + 32, 1266, negro) + text(pages, M + 26, 1206, fit(pages, left - 60, 190), { fill: rojo }))

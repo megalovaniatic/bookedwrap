@@ -41,19 +41,19 @@ const median = (list) => { const s = [...list].sort((a, b) => a - b); return s.l
 
 /** A quién te pareces, según lo que sientes al leer. Personajes y escenas de los clásicos. */
 const CAST = [
-  { icon: 'noche', name: 'Alma soñadora', from: 'Noches blancas', feels: ['nostalgia', 'soledad', 'ternura'], line: 'Paseas de madrugada, te encariñas en cuatro noches y lo recuerdas toda la vida.' },
-  { icon: 'behemot', name: 'Behemot', from: 'El maestro y Margarita', feels: ['risa', 'extraneza', 'asombro'], line: 'Caos con pajarita. Si el libro no es un poco raro, te levantas y te vas en tranvía.' },
-  { icon: 'hacha', name: 'Raskólnikov, pero bien', from: 'Crimen y castigo', feels: ['tension', 'vacio', 'rabia'], line: 'Te va lo intenso. Duermes poco, le das vueltas a todo y no te arrepientes de nada.' },
-  { icon: 'tren', name: 'Vronski en el andén', from: 'Anna Karénina', feels: ['amor', 'tristeza'], line: 'Sabes que va a acabar mal y compras el billete igual.' },
+  { icon: 'molino', name: 'Quijote sin frenos', from: 'Don Quijote de la Mancha', feels: ['risa', 'esperanza', 'alegria'], line: 'Si el libro dice que son gigantes, son gigantes. Y allá que vas.' },
+  { icon: 'conejo', name: 'Conejo con prisa', from: 'Alicia en el país de las maravillas', feels: ['asombro', 'extraneza', 'alegria'], line: 'Entras en cada libro como quien se cae por un agujero. Y sin soltar el reloj.' },
+  { icon: 'rosa', name: 'Rosa con carácter', from: 'El principito', feels: ['amor', 'ternura', 'nostalgia'], line: 'Te encariñas con un personaje y ya es para siempre. Con espinas y todo.' },
+  { icon: 'cuervo', name: 'Cuervo en la ventana', from: 'El cuervo', feels: ['tristeza', 'vacio', 'nostalgia'], line: 'Llegas de noche, te posas en lo más triste y de ahí no te mueve nadie.' },
+  { icon: 'escafandra', name: 'Nemo sin cobertura', from: 'Veinte mil leguas de viaje submarino', feels: ['soledad', 'paz', 'nostalgia'], line: 'Tú, el silencio y veinte mil leguas sin mirar el móvil.' },
   { icon: 'murcielago', name: 'Conde con insomnio', from: 'Drácula', feels: ['miedo', 'tension', 'extraneza'], line: 'Lees con la luz apagada por principios.' },
-  { icon: 'conejo', name: 'Conejo con prisa', from: 'Alicia en el país de las maravillas', feels: ['asombro', 'alegria', 'risa'], line: 'Entras en cada libro como quien se cae por un agujero. Y sin soltar el reloj.' },
-  { icon: 'cisne', name: 'Cisne de Pushkin', from: 'El zar Saltán', feels: ['esperanza', 'paz', 'alegria'], line: 'Elegancia, calma y un hechizo en la recámara.' },
-  { icon: 'lampara', name: 'Oblómov en bata', from: 'Oblómov', feels: ['aburrimiento', 'paz', 'nostalgia'], line: 'Leer tumbado también es una postura política.' },
+  { icon: 'hacha', name: 'Raskólnikov, pero bien', from: 'Crimen y castigo', feels: ['tension', 'rabia', 'vacio'], line: 'Te va lo intenso. Duermes poco, le das vueltas a todo y no te arrepientes de nada.' },
+  { icon: 'lampara', name: 'Genio con pereza', from: 'Las mil y una noches', feels: ['aburrimiento', 'paz', 'risa'], line: 'Solo sales si el libro lo merece. Tres capítulos de margen y a la lámpara.' },
 ];
 
 // Tu año como novela: lo que más has sentido y el mundo en el que más has vivido.
 const FEEL = { alegria: 'La alegría', tristeza: 'La pena', amor: 'El amor', ternura: 'La ternura', risa: 'La risa', asombro: 'El asombro', nostalgia: 'La nostalgia', esperanza: 'La esperanza', paz: 'La calma', tension: 'La tensión', miedo: 'El miedo', rabia: 'La rabia', extraneza: 'Lo raro', soledad: 'La soledad', vacio: 'El vacío', aburrimiento: 'El bostezo' };
-const PLACE = { rusa: 'en el samovar', clasica: 'en el salón de baile', contemporanea: 'en el piso compartido', magico: 'y las flores amarillas', gotica: 'en el sótano', fantasia: 'al otro lado del mapa', scifi: 'en órbita', distopia: 'bajo vigilancia', negra: 'en la escena del crimen', romance: 'en el último baile', historica: 'en otro siglo', aventura: 'en alta mar', poesia: 'en endecasílabos', teatro: 'entre bambalinas', cuentos: 'en diez páginas', ensayo: 'a pie de página', filosofia: 'y la pregunta', memorias: 'en primera persona', humor: 'y el malentendido', juvenil: 'bajo la manta', comic: 'en la última viñeta' };
+const PLACE = { rusa: 'bajo la nieve', clasica: 'en el salón de baile', contemporanea: 'en el piso compartido', magico: 'y las flores amarillas', gotica: 'en el sótano', fantasia: 'al otro lado del mapa', scifi: 'en órbita', distopia: 'bajo vigilancia', negra: 'en la escena del crimen', romance: 'en el último baile', historica: 'en otro siglo', aventura: 'en alta mar', poesia: 'en endecasílabos', teatro: 'entre bambalinas', cuentos: 'en diez páginas', ensayo: 'a pie de página', filosofia: 'y la pregunta', memorias: 'en primera persona', humor: 'y el malentendido', juvenil: 'bajo la manta', comic: 'en la última viñeta' };
 
 export function recap(id) {
   const p = period(id);

@@ -27,12 +27,12 @@ export function cover(b, { size = 'M', lazy = true } = {}) {
 // Open Library contesta con una imagen de un píxel cuando le falta la portada.
 const repair = (img) => img.remove();
 document.addEventListener('error', (e) => { if (e.target.matches?.('.portada img')) repair(e.target); }, true);
-() => `document.addEventListener('load', ({ target: img }) => {
+document.addEventListener('load', ({ target: img }) => {
   if (!img.matches?.('.portada img')) return;
   if (img.naturalWidth < 12) { repair(img); return; }
   img.classList.add('lista');
   setTimeout(() => img.previousElementSibling?.remove(), 500);
-}, true);`
+}, true);
 
 // ── Volumen ──────────────────────────────────────────────────────
 export const thickness = (b) => clamp(0.03 + (b.pages ?? 280) / 3400, 0.045, 0.2);

@@ -45,7 +45,7 @@ export function sample(today, addDays) {
     profile: {
       name: 'Nástenka',
       bio: 'Leo de noche, aunque aquí en junio no anochezca.',
-      username: 'nastenka.lee',
+      username: 'nastenka',
       icon: 'noche',
       since: addDays(today, -405),
       genres: ['rusa', 'clasica', 'gotica'],

@@ -5,7 +5,7 @@ import { esc } from '../lib/dom.js';
 import { fitBalanced, widthAt100 } from '../lib/type.js';
 import { motif } from '../motifs.js';
 import { portrait } from '../portraits.js';
-import { KREMLIN, NAME, STAR } from '../ui/logo.js';
+import { NAME } from '../ui/logo.js';
 import { leather } from '../ui/book.js';
 
 export const W = 1080;
@@ -112,7 +112,6 @@ export function icon(id, x, y, w) {
   const clipId = uid('arco');
   return `<clipPath id="${clipId}"><path d="M0 150V60A60 60 0 0 1 120 60V150z"/></clipPath><g transform="translate(${n(x)} ${n(y)}) scale(${n(w) / 120})"><g clip-path="url(#${clipId})">${inner(portrait(id))}</g></g>`;
 }
-export const castle = (x, y, size, fill, star = fill) => `<g transform="translate(${n(x)} ${n(y)}) scale(${size / 120})">${path(star, STAR)}${path(fill, KREMLIN, 'fill-rule="evenodd"')}</g>`;
 export const wordmark = (x, y, h, ink, moon) => `<g transform="translate(${n(x)} ${n(y)}) scale(${h / NAME.height})">${path(ink, NAME.letters)}${NAME.moons.map(([cx, cy, r]) => disc(moon, cx, cy, r)).join('')}</g>`;
 export const moons = (value, x, y, r, ink, off) => Array.from({ length: 5 }, (_, i) => {
   const cx = x + r + i * r * 2.3;
