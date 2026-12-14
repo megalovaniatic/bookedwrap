@@ -1,0 +1,134 @@
+/* ══ Los iconos del perfil ═══════════════════════════════════ */
+.retrato { width: 100%; height: auto; clip-path: inset(0 round 50% 50% 0 0 / 40% 40% 0 0); }
+.menu .retrato { width: 25px; margin-right: 9px; }
+
+/* ══ Crear y editar el perfil ════════════════════════════════ */
+.carne {
+  position: absolute; z-index: 3; left: 50%; bottom: 46px; width: min(430px, 82%); translate: -50% 0; rotate: -2deg; padding: 26px 28px 22px; background: var(--nieve);
+  display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 18px 20px; align-items: end; outline: 2px solid var(--rojo); outline-offset: -9px; box-shadow: 0 34px 60px -30px rgb(20 11 12 / .7);
+}
+.carne-tipo { color: var(--hondo); font-weight: 600; font-size: 16px; }
+.carne-nombre { margin-top: 6px; font-size: 31px; line-height: 1.05; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.carne-usuario { margin-top: 5px; color: var(--tinta); font-size: 17px; overflow-wrap: anywhere; }
+.carne-bio { grid-column: 1 / -1; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.carne-bio:empty { display: none; }
+.carne dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 12px; border-top: 1.5px solid var(--raya); font-size: 16px; line-height: 1.3; }
+.carne dt { color: var(--tinta); font-size: 15px; }
+.carne-icono .retrato { animation: cambia-icono .45s var(--rebote); }
+@keyframes cambia-icono { from { scale: .86; } }
+.carne-sello { position: absolute; right: 18px; bottom: 34px; }
+.carne-sello .tampon { font-size: 19px; background: rgb(255 253 248 / .85); }
+
+.crear-entrada { margin-top: 14px; }
+.crear-grupos { width: fit-content; margin: 22px 0 0; }
+.iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 24px 18px; margin-top: 26px; max-width: 760px; }
+.iconos label { position: relative; cursor: pointer; text-align: center; font-size: 15px; line-height: 1.2; }
+.iconos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.iconos .retrato { transition: scale .35s var(--rebote); }
+.iconos label > span { display: block; margin-top: 11px; }
+.iconos label:hover .retrato { scale: 1.05; }
+.iconos label::before { content: ''; position: absolute; inset: -7px -7px auto; aspect-ratio: 4 / 4.92; border-radius: 50% 50% 0 0 / 41% 41% 0 0; border: 4px solid transparent; transition: border-color .2s; }
+.iconos label:has(:checked)::before { border-color: var(--rojo); }
+.iconos label:has(:focus-visible)::before { border-color: var(--negro); }
+.iconos label:has(:checked) > span { font-weight: 700; }
+
+.crear-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0 0; max-width: 760px; align-items: end; }
+.crear .paso > .campo { margin-top: 18px; max-width: 760px; }
+.arroba { position: relative; display: block; }
+.arroba::before { content: '@'; position: absolute; left: 16px; top: 50%; translate: 0 -54%; color: var(--tinta); font-size: 19px; }
+.campo .arroba input { padding-left: 37px; width: 100%; }
+.usuario-estado { min-height: 27px; margin-top: 9px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 17px; }
+.mal, .campo-aviso { color: var(--hondo); font-weight: 600; }
+.bien { font-weight: 600; }
+.bien::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: var(--rojo); }
+
+/* Los géneros, en lomos: al elegir uno sale de la balda. */
+.generos {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 3px; margin-top: 18px; padding: 0 10px; max-width: 860px;
+  background: repeating-linear-gradient(transparent 0 238px, var(--negro) 238px 250px);
+}
+.generos label { position: relative; flex: 0 1 44px; height: 250px; padding-bottom: 12px; display: flex; align-items: flex-end; cursor: pointer; }
+.generos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.generos span {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: var(--alto); writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-weight: 600; font-size: 16.5px; color: var(--oro-claro);
+  background: linear-gradient(var(--oro-claro) 0 0) 0 12px / 100% 2px no-repeat, linear-gradient(var(--oro-claro) 0 0) 0 calc(100% - 12px) / 100% 2px no-repeat, var(--redondez), var(--cuero);
+  transition: translate .4s var(--rebote), filter .25s;
+}
+.generos label:hover span { translate: 0 -8px; }
+.generos :checked + span { translate: 0 -26px; filter: brightness(1.5) saturate(1.15); }
+.generos :focus-visible + span { outline: 3px solid var(--negro); outline-offset: 2px; }
+
+.crear-ver { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 14px; font-size: 17px; cursor: pointer; }
+.crear-ver input, .acepto input { width: 22px; height: 22px; margin: 0; accent-color: var(--rojo); flex: none; }
+.acepto { display: flex; align-items: flex-start; gap: 12px; margin-top: 22px; max-width: 60ch; cursor: pointer; }
+.acepto input { margin-top: 3px; }
+.crear .nota-al-pie, .entrar .nota-al-pie { max-width: 62ch; }
+.guardar-resumen.campo-aviso { color: var(--hondo); }
+
+.entrar { display: grid; gap: 20px; max-width: 560px; }
+.entrar .campo-aviso:empty { display: none; }
+
+/* ══ Política ════════════════════════════════════════════════ */
+.politica { max-width: 70ch; line-height: 1.6; }
+.politica h2 { margin-top: 1.9em; font-size: clamp(26px, 2.4vw, 34px); }
+.politica p, .politica ul { margin-top: 12px; }
+.politica ul { display: grid; gap: 8px; padding-left: 24px; }
+.politica li { position: relative; }
+.politica li::before { content: ''; position: absolute; left: -22px; top: .58em; width: 9px; height: 9px; border-radius: 50%; background: var(--rojo); }
+.politica code { font: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.politica .politica-corta { font-size: 1.28em; line-height: 1.4; margin-top: 0; }
+.politica-hoja { max-height: 56vh; overflow-y: auto; padding-right: 10px; font-size: 17px; }
+.politica-hoja h2 { font-size: 24px; }
+
+/* ══ Nivel ═══════════════════════════════════════════════════ */
+.exlibris-emblema:has(.retrato) { width: 62%; aspect-ratio: auto; padding: 0; background: none; border-radius: 0; }
+.exlibris .exlibris-usuario { margin-top: 6px; font-size: 18px; overflow-wrap: anywhere; }
+.exlibris .exlibris-titulo { margin-top: 12px; padding-top: 12px; border-top: 1.5px solid var(--raya); color: var(--hondo); font-weight: 600; font-size: 19px; line-height: 1.25; }
+.nivel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 30px clamp(32px, 5vw, 90px); align-items: center; margin-top: clamp(24px, 3vw, 44px); }
+/* La nieve sube dentro de la ventana según te acercas al nivel siguiente. */
+.nivel-ventana { position: relative; height: clamp(260px, 25vw, 370px); overflow: hidden; border: 8px solid var(--negro); border-radius: 999px 999px 0 0; }
+.nivel-ventana .vista { position: absolute; inset: 0; }
+.nivel-nieve { position: absolute; left: -2px; right: -2px; bottom: 0; height: calc(26% + var(--parte) * 62%); background: var(--nieve); border-radius: 50% 50% 0 0 / 26px 34px 0 0; }
+.nivel-num { position: absolute; z-index: 2; left: 0; right: 0; bottom: 10px; text-align: center; font-size: clamp(60px, 6vw, 92px); line-height: 1; letter-spacing: -.05em; color: var(--rojo); }
+.nivel h3 { font-size: clamp(30px, 3.4vw, 52px); }
+.nivel-cuentas { display: grid; gap: 4px; margin-top: 18px; }
+.nivel-cuentas li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0 8px; border-bottom: 1.5px solid var(--raya); }
+.nivel-cuentas b { font-weight: 600; white-space: nowrap; }
+.titulos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.titulos label { position: relative; cursor: pointer; }
+.titulos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.titulos span { display: block; padding: 8px 19px 10px; border-radius: 99px; background: var(--sombra); font-weight: 500; line-height: 1.35; transition: background-color .25s, color .25s; }
+.titulos label:hover :not(:disabled):not(:checked) + span { background: var(--rubor); }
+.titulos :checked + span { background: var(--rojo); color: var(--nieve); }
+.titulos :focus-visible + span { outline: 3px solid var(--negro); outline-offset: 2px; }
+.titulos :disabled { cursor: default; }
+.titulos :disabled + span { background: none; box-shadow: inset 0 0 0 1.5px var(--raya); color: var(--tinta); }
+
+/* Subir de nivel */
+.ascenso { display: grid; justify-items: center; text-align: center; gap: 10px; }
+.ascenso .retrato { width: 150px; animation: cambia-icono .8s var(--rebote) both; }
+.ascenso b { font-weight: 400; font-size: clamp(34px, 6vw, 52px); line-height: 1.04; letter-spacing: -.04em; color: var(--hondo); text-wrap: balance; }
+
+/* La firma de cada carta */
+.carta-firma { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding-right: 104px; }
+.carta-firma .retrato { width: 46px; flex: none; }
+.carta-firma b { display: block; font-weight: 600; line-height: 1.2; }
+.carta-firma span span { display: block; margin-top: 2px; color: var(--hondo); font-size: 16px; line-height: 1.25; }
+
+.zona-cuenta .acciones { margin-top: 24px; }
+
+@media (max-width: 999px) {
+  .crear .registro-lado { height: 430px; }
+  .crear .registro-ventana { inset: 8px 22% 120px; }
+  .carne { bottom: 22px; width: min(350px, 90%); grid-template-columns: 92px minmax(0, 1fr); padding: 20px 22px 18px; gap: 12px 16px; }
+  .carne-nombre { font-size: 25px; }
+  .carne-bio { font-size: 15px; -webkit-line-clamp: 2; }
+  .carne dl { font-size: 14.5px; }
+  .crear-campos { grid-template-columns: minmax(0, 1fr); }
+  .crear-grupos { width: 100%; }
+  .crear-grupos button { flex: 1; padding-inline: 6px; font-size: 15px; text-align: center; }
+  .iconos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; }
+  .iconos label { font-size: 13px; }
+  .generos label { flex-basis: 40px; }
+  .nivel { grid-template-columns: minmax(0, 1fr); }
+}

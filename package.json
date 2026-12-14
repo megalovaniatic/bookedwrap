@@ -1,0 +1,8 @@
+{
+  "name": "booked",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Un diario de los libros que lees y de lo que te hicieron sentir.",
+  "scripts": { "start": "node tools/serve.mjs" }
+}

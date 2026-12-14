@@ -1,0 +1,156 @@
+/* ══ Registrar una lectura ═══════════════════════════════════ */
+.registro { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+
+/* La mitad oscura: el libro en la ventana y su ficha de préstamo. */
+.registro-lado { position: sticky; top: var(--barra); height: calc(100vh - var(--barra)); min-height: 600px; overflow: clip; }
+.registro-ventana { position: absolute; inset: 14px 13% 156px; }
+.registro-libro { position: absolute; z-index: 2; left: 50%; bottom: 144px; translate: -50% 0; }
+.registro-libro .tomo { --alto: clamp(260px, 50vh, 500px); --giro: -22deg; --faja-y: 53%; --faja-h: 25%; }
+.registro-libro .tomo-faja, .registro-libro .tomo-faja-canto { transition: opacity .35s; }
+.sin-faja .tomo-faja, .sin-faja .tomo-faja-canto { opacity: 0; }
+.prestamo {
+  position: absolute; z-index: 3; right: 7%; bottom: 18px; width: min(330px, 76%); padding: 18px 22px 16px; rotate: -3deg; background: var(--nieve); color: var(--negro);
+  font-size: 15px; line-height: 1.35;
+}
+.prestamo-titulo { font-weight: 500; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prestamo dl { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 0 10px; border: solid var(--raya); border-width: 1.500px 0; }
+.prestamo dl div { padding: 7px 0 8px; }
+.prestamo dl div + div { padding-left: 14px; border-left: 1.500px solid var(--raya); }
+.prestamo dt { font-size: 14px; color: var(--tinta); }
+.prestamo dd { min-height: 33px; }
+.prestamo-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 22px; color: var(--rojo); --acento: var(--negro); }
+.prestamo-pie span { display: flex; gap: 6px; }
+.prestamo-pie .emblema { width: 19px; height: 19px; animation: lacre .45s both; }
+.tampon {
+  display: inline-block; margin-top: 4px; padding: 1px 8px 3px; border: 2.500px solid var(--rojo); color: var(--rojo); rotate: -4deg; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -.01em; white-space: nowrap;
+  animation: estampa .38s cubic-bezier(.3, 0, .2, 1) both;
+}
+dd[data-tampon="end"] .tampon { rotate: 3deg; }
+@keyframes estampa { from { scale: 2.2; opacity: 0; } 70% { scale: .94; opacity: 1; } }
+
+/* La mitad clara: las preguntas. */
+.registro-hoja { min-width: 0; padding: clamp(28px, 3.6vw, 60px) var(--margen) 0 clamp(24px, 4.4vw, 76px); }
+.paso { margin-top: clamp(44px, 5vw, 78px); }
+.paso legend, .paso legend label { font-size: clamp(27px, 2.7vw, 42px); line-height: 1.1; letter-spacing: var(--junto); padding: 0; text-wrap: balance; }
+.paso-nota { margin-top: 8px; color: var(--tinta); max-width: 52ch; }
+
+.fechas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; max-width: 640px; }
+.fecha { display: grid; gap: 2px; padding: 11px 20px 9px; border: 2px solid var(--raya); border-radius: 18px; cursor: text; transition: border-color .25s, background-color .25s; }
+.fecha span { font-size: 16px; color: var(--tinta); }
+.fecha input { width: 100%; min-width: 0; min-height: 36px; padding: 0; border: 0; background: none; font-size: 22px; letter-spacing: -.02em; accent-color: var(--rojo); }
+.fecha input:focus-visible { outline: none; }
+.fecha.toca { border-color: var(--rojo); }
+.fecha:focus-within { box-shadow: 0 0 0 2px var(--rojo); border-color: var(--rojo); }
+.falta .fecha { animation: falta .5s; border-color: var(--rojo); }
+@keyframes falta { 20%, 60% { translate: -8px 0; } 40%, 80% { translate: 8px 0; } }
+
+.calendario { max-width: 640px; margin-top: 24px; }
+.calendario-cabeza { display: flex; align-items: center; gap: 8px; }
+.calendario-cabeza select {
+  -webkit-appearance: none; appearance: none; border: 0; border-radius: 99px; background: var(--sombra) var(--flecha) right 16px center / 14px no-repeat; padding: 8px 42px 10px 20px; font-weight: 500; font-size: 20px; letter-spacing: -.02em; cursor: pointer; transition: background-color .25s;
+}
+.calendario-cabeza select:hover { background-color: var(--rubor); }
+.calendario-cabeza .redondo:first-of-type { margin-left: auto; }
+.calendario-cabeza .redondo[disabled] { opacity: .35; pointer-events: none; }
+.calendario table { width: 100%; margin-top: 14px; border-collapse: separate; border-spacing: 0 5px; table-layout: fixed; }
+.calendario th { padding: 4px 0; font-weight: 500; font-size: 15px; color: var(--tinta); }
+.calendario abbr { text-decoration: none; text-transform: uppercase; }
+.calendario td { padding: 0; height: 52px; }
+.calendario td button { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 99px; font-size: 19px; transition: background-color .15s, color .15s; }
+.calendario td button:hover:not([disabled]) { background: var(--rubor); }
+.calendario td button:focus-visible { outline: 3px solid var(--negro); outline-offset: -3px; z-index: 1; }
+.calendario td button[disabled] { color: #b5a995; cursor: default; }
+.calendario .hoy button::after { content: ''; position: absolute; bottom: 8px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+/* Los días de lectura van envueltos en una faja roja. */
+.calendario .dentro { background: var(--rojo); color: var(--nieve); }
+.calendario .tentativa { background: var(--rubor); }
+.calendario .dentro button:hover:not([disabled]) { background: var(--hondo); }
+.calendario .inicio, .calendario td:first-child { border-radius: 99px 0 0 99px; }
+.calendario .fin, .calendario td:last-child { border-radius: 0 99px 99px 0; }
+.calendario .inicio.fin, .calendario .inicio:last-child, .calendario .fin:first-child { border-radius: 99px; }
+.calendario .inicio button, .calendario .fin button { background: var(--negro); color: var(--nieve); font-weight: 700; }
+.calendario .inicio button:hover:not([disabled]), .calendario .fin button:hover:not([disabled]) { background: var(--hondo); }
+.calendario-atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.etiqueta-boton { padding: 7px 18px 9px; border-radius: 99px; background: var(--sombra); font-weight: 500; font-size: 16px; line-height: 1.35; transition: background-color .25s; }
+.etiqueta-boton:hover { background: var(--rubor); }
+.calendario-resumen { margin-top: 16px; font-size: 20px; min-height: 1.5em; }
+.falta .calendario-resumen { color: var(--rojo); font-weight: 600; }
+
+.lunas { position: relative; width: min(100%, 500px); margin-top: 18px; cursor: pointer; touch-action: pan-y; }
+.lunas svg { width: 100%; height: auto; pointer-events: none; overflow: visible; }
+.lunas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.lunas:has(input:focus-visible) { outline: 3px solid var(--negro); outline-offset: 8px; border-radius: 99px; }
+.luna-nota { transform-box: fill-box; transform-origin: center; transition: transform .4s calc(var(--i, 0) * 30ms) var(--rebote); }
+.luna-nota circle { fill: var(--sombra); stroke: var(--raya); stroke-width: 3; }
+.luna-nota path { fill: var(--rojo); }
+.luna-nota.puesta { transform: scale(1.04); }
+.luna-nota.puesta circle { stroke: var(--rojo); }
+.tantea .luna-nota path { fill: #ec8a85; }
+.lunas-texto { margin-top: 14px; font-size: 20px; }
+.lunas-texto .enlace { margin-left: 12px; font-size: 17px; font-weight: 500; }
+
+.etiquetas-marcar { gap: 10px; }
+.etiquetas-marcar label { position: relative; cursor: pointer; }
+.etiquetas-marcar input, .sentido input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.etiquetas-marcar span { display: block; padding: 9px 20px 11px; border-radius: 99px; background: var(--sombra); font-weight: 500; font-size: 18px; line-height: 1.35; transition: background-color .25s, color .25s, scale .35s var(--rebote); }
+.etiquetas-marcar label:hover span { background: var(--rubor); }
+.etiquetas-marcar input:checked + span { background: var(--rojo); color: var(--nieve); scale: 1.03; }
+.etiquetas-marcar input:focus-visible + span { outline: 3px solid var(--negro); outline-offset: 2px; }
+
+.sentidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 24px 16px; margin-top: 26px; }
+.sentido { position: relative; display: grid; gap: 11px; text-align: center; font-size: 16px; font-weight: 500; line-height: 1.2; cursor: pointer; }
+.sentido-hueco {
+  display: grid; place-items: center; aspect-ratio: .8; padding-top: 8%; border-radius: 999px 999px 0 0; background: var(--sombra); color: var(--negro); --acento: var(--rojo);
+  border-bottom: 6px solid var(--raya); transition: background-color .3s, color .3s, border-color .3s;
+}
+.sentido .emblema { width: 48%; height: auto; transition: scale .45s var(--rebote); }
+.sentido:hover .sentido-hueco { background: var(--rubor); }
+.sentido input:checked + .sentido-hueco { background: var(--rojo); color: var(--nieve); --acento: var(--negro); border-color: var(--negro); }
+.sentido input:checked + .sentido-hueco .emblema { scale: 1.18; }
+.sentido input:checked + .sentido-hueco .emblema path { animation: pieza .7s calc(var(--i) * 60ms) var(--rebote); }
+.sentido input:focus-visible + .sentido-hueco { outline: 3px solid var(--negro); outline-offset: 3px; }
+
+.faja-campo { margin: 22px calc(var(--margen) * -1) 0 clamp(-76px, -4.4vw, -24px); padding: 14px var(--margen) 20px clamp(24px, 4.4vw, 76px); background: var(--rojo); color: var(--nieve); }
+.faja-campo textarea { display: block; width: 100%; padding: 4px 0; border: 0; background: none; resize: none; overflow: hidden; caret-color: var(--nieve); font-size: clamp(28px, 3.4vw, 54px); line-height: 1.1; letter-spacing: var(--junto); }
+.faja-campo textarea:focus-visible { outline: none; }
+.faja-campo:focus-within { box-shadow: inset 0 0 0 4px var(--negro); }
+.faja-campo textarea::placeholder { color: #ffc9c2; opacity: 1; }
+.cuenta { margin-top: 8px; font-size: 16px; color: var(--tinta); }
+.papel {
+  display: block; width: 100%; margin-top: 20px; padding: 16px 20px 20px; border: 2px solid var(--raya); background: var(--nieve); resize: none; overflow: hidden; font-size: 20px; line-height: 1.55; transition: border-color .2s;
+}
+.papel:focus-visible { outline: none; border-color: var(--rojo); box-shadow: 0 0 0 2px var(--rojo); }
+.papel::placeholder { color: var(--tinta); opacity: 1; }
+.guardar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 10px 22px; margin: clamp(44px, 5vw, 78px) calc(var(--margen) * -1) 0 clamp(-76px, -4.4vw, -24px); padding: 16px var(--margen) 18px clamp(24px, 4.4vw, 76px); background: var(--hueso); border-top: 2px solid var(--negro); }
+.guardar .btn { flex: none; padding: 14px 32px 16px; font-size: 19px; }
+.guardar-resumen { color: var(--tinta); line-height: 1.35; }
+
+@media (max-width: 999px) {
+  .registro { grid-template-columns: 1fr; }
+  .registro-lado { position: relative; top: 0; height: 390px; min-height: 0; }
+  .registro-ventana { inset: 8px 24% 92px 8%; }
+  .registro-libro { left: 42%; bottom: 80px; }
+  .registro-libro .tomo { --alto: 236px; }
+  .prestamo { right: 12px; bottom: 16px; width: 214px; padding: 12px 14px 10px; font-size: 13.5px; }
+  .prestamo-titulo { font-size: 16px; -webkit-line-clamp: 1; }
+  .prestamo dl { margin: 8px 0; }
+  .prestamo dt { font-size: 12.5px; }
+  .prestamo dl div + div { padding-left: 9px; }
+  .prestamo dd { min-height: 28px; }
+  .tampon { font-size: 13px; padding: 0 5px 2px; border-width: 2px; }
+  .prestamo-pie .emblema { width: 15px; height: 15px; }
+  .prestamo-pie .nota { height: 14px; }
+  .registro-hoja { padding: 26px var(--margen) 0; }
+  .fechas { gap: 10px; }
+  .fecha { padding: 9px 14px 8px; border-radius: 16px; }
+  .fecha input { font-size: 17px; }
+  .calendario td { height: 46px; }
+  .calendario-cabeza select { padding: 8px 34px 9px 14px; font-size: 18px; background-position: right 12px center; }
+  .calendario-cabeza .redondo { width: 44px; height: 44px; }
+  .sentidos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 10px; }
+  .sentido { font-size: 13.5px; }
+  .etiquetas-marcar span { font-size: 17px; padding: 8px 17px 10px; }
+  .faja-campo, .guardar { margin-left: calc(var(--margen) * -1); padding-left: var(--margen); }
+  .guardar { bottom: var(--inferior); padding-block: 11px 13px; }
+  .guardar-resumen { font-size: 15px; }
+}

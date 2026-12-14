@@ -1,0 +1,212 @@
+/* ══ Biblioteca: una sala de palacio ═════════════════════════
+   Cornisa y pilastras doradas, una araña con una vela por libro, la enfilada de puertas y el mueble granate.
+   Los módulos que se repiten (--cornisa, --fuste, --damasco…) los dibuja js/ui/palacio.js. */
+.palacio {
+  --alto-cornisa: clamp(44px, 4.2vw, 60px);
+  --pilar: clamp(72px, 7.4vw, 112px);       /* lo que mide el capitel */
+  --borde: clamp(6px, .9vw, 18px);          /* del borde de la pantalla a la pilastra */
+  --dentro: calc(var(--borde) + var(--pilar) + clamp(12px, 1.7vw, 30px));
+  --suelo: clamp(120px, 12vw, 200px);
+  --madera: #efe7d8;
+  --llama: .5;                              /* qué parte de la araña está encendida */
+  position: relative; isolation: isolate; overflow: clip; background: var(--damasco-claro) 50% 0 / 100px 144px;
+}
+.cornisa { position: relative; z-index: 3; height: var(--alto-cornisa); background: var(--cornisa) 50% 0 / auto 100% repeat-x; }
+.cornisa::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background: linear-gradient(rgb(58 28 20 / .34), transparent); }
+
+.pilastra { position: absolute; z-index: 2; top: calc(var(--alto-cornisa) - 1px); bottom: calc(var(--suelo) - 22px); width: var(--pilar); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.pilastra.izquierda { left: var(--borde); }
+.pilastra.derecha { right: var(--borde); }
+.pilastra-capitel, .pilastra-basa { position: relative; z-index: 1; flex: none; width: 100%; height: auto; }
+.pilastra-fuste {
+  flex: 1; width: 57.2%; margin: -3px 0; box-shadow: inset 3px 0 #edca80, inset -3px 0 #8f6020, 9px 6px 20px -4px rgb(40 12 12 / .5);
+  background: linear-gradient(90deg, rgb(255 225 200 / .26), transparent 26%, transparent 60%, rgb(20 4 8 / .46)), var(--fuste) 50% 0 / 100% auto;
+}
+
+/* ── Pared: el título, la araña y la puerta ───────────────── */
+.salon {
+  position: relative; z-index: 1; height: clamp(292px, 39vh, 440px); padding: 0 var(--dentro);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(14px, 1.8vw, 32px); align-items: end;
+}
+.salon::before { /* la luz de las velas en la seda */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; animation: prende 2.4s .3s ease-out both;
+  background: radial-gradient(ellipse 44% 92% at 50% 56%, rgb(255 206 120 / calc(.14 + .66 * var(--llama))), rgb(255 222 160 / calc(.06 + .36 * var(--llama))) 44%, transparent 78%);
+}
+@keyframes prende { from { opacity: 0; } }
+.salon::after { /* y lo que no alcanza a iluminar */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask: linear-gradient(#000 50%, transparent); mask: linear-gradient(#000 50%, transparent);
+  background: linear-gradient(90deg, rgb(70 34 26 / calc(.3 - .16 * var(--llama))), transparent 24%, transparent 76%, rgb(70 34 26 / calc(.36 - .16 * var(--llama))));
+}
+.salon-texto { align-self: center; min-width: 0; padding-top: 10px; }
+.salon h1 { --retraso: 120ms; }
+.salon-nota { margin-top: 14px; max-width: 42ch; font-size: clamp(16px, 1.22vw, 19px); line-height: 1.42; color: #4f433d; }
+.salon .pestanas { gap: 2px clamp(14px, 1.5vw, 26px); padding: clamp(10px, 1.6vh, 20px) 0 0; }
+.salon .pestanas a { font-size: clamp(21px, 1.86vw, 31px); color: #4f433d; border-bottom-width: 3px; }
+.salon .pestanas a[aria-current], .salon .pestanas a:hover { color: var(--negro); }
+
+.salon-arana { align-self: start; height: 100%; }
+.arana { width: auto; height: calc(100% - 4px); max-width: none; overflow: visible; }
+.arana-cuelga { transform-origin: 170px -240px; animation: mece 7s ease-in-out infinite alternate; }
+@keyframes mece { from { transform: rotate(-.55deg); } to { transform: rotate(.55deg); } }
+/* Al entrar, las velas se encienden una tras otra desde el centro. */
+.arana-llama, .arana-llama + path, .arana-halo { transform-box: fill-box; transform-origin: 50% 100%; animation: enciende .7s calc(500ms + var(--n) * 70ms) var(--rebote) backwards; }
+.arana-halo { transform-origin: center; }
+@keyframes enciende { from { transform: scale(0); opacity: 0; } }
+
+.salon-puerta { justify-self: end; height: 100%; display: flex; align-items: flex-end; }
+.enfilada { width: auto; height: calc(100% - clamp(6px, 1.4vh, 16px)); max-width: none; overflow: visible; }
+.pasa { animation: pasa 1s cubic-bezier(.45, 0, .15, 1); }
+.vuelve { animation: vuelve 1s cubic-bezier(.45, 0, .15, 1); }
+@keyframes pasa { from { transform: scale(.58); } }
+@keyframes vuelve { from { transform: scale(1.724); } }
+
+/* ── Mueble ───────────────────────────────────────────────── */
+.mueble { position: relative; z-index: 1; margin: 0 calc(var(--borde) + var(--pilar) * .72); box-shadow: 0 -14px 26px -14px rgb(58 28 20 / .4); }
+.friso {
+  position: relative; display: flex; align-items: center; gap: 10px 12px; min-height: 68px; margin-bottom: 17px; padding: 14px calc(var(--pilar) * .28 + 16px) 8px;
+  background: linear-gradient(var(--nieve) 0 5px, var(--oro) 5px 7px, #d8ccb6 7px 9px, var(--madera) 9px);
+}
+.friso::before { content: ''; position: absolute; inset: 14px calc(var(--pilar) * .28) 6px; border: 1.5px solid var(--oro); pointer-events: none; }
+.friso > * { position: relative; }
+.friso .orden select, .friso .mirar button { font-size: 16px; padding-block: 6px 8px; }
+.friso .orden select { background-color: #e2d8c5; }
+.friso .mirar { background: #e2d8c5; }
+.friso .mirar button { padding-inline: 18px; }
+.friso-cartela { flex: 1; min-width: 0; text-align: center; font-size: 16px; line-height: 1.25; color: #4f433d; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance; }
+
+/* El canto de cada balda, con su faldón de cuero para el polvo. */
+.friso::after, .mueble .balda::after {
+  content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 100%; height: 54px; pointer-events: none; background: var(--canto-balda) 50% 0 / 60px 54px repeat-x;
+}
+.mueble .sala-fondo { padding: 0; }
+.mueble .balda, .galeria, .hornacina {
+  --lado: calc(var(--pilar) * .28 + 14px);
+  background:
+    linear-gradient(rgb(12 2 5 / .82), rgb(12 2 5 / .2) 34%, transparent 62%),
+    linear-gradient(90deg, rgb(12 2 5 / .6), transparent 11%, transparent 89%, rgb(12 2 5 / .6)),
+    radial-gradient(ellipse 60% 110% at 50% 30%, rgb(255 158 74 / calc(.16 + .3 * var(--llama))), transparent 74%),
+    var(--damasco) 50% 100% / 100px 144px;
+}
+.mueble .balda { height: calc(var(--balda) + 74px); padding: 0 var(--lado); margin-bottom: 17px; border: 0; }
+.mueble .balda:last-child::after { display: none; }
+.mueble .balda:last-child { margin-bottom: 0; }
+.balda .canto { box-shadow: 7px 0 16px rgb(12 2 5 / .6); }
+.mueble .balda-mes { padding-bottom: 14px; color: #f3e4c6; }
+.mueble .balda-mes b { font-size: 21px; }
+.mueble .balda-mes span { color: var(--oro-claro); }
+.mueble .balda-trastos { flex: 1; justify-content: space-evenly; gap: 18px; margin-left: 22px; }
+.mueble .con-escalera .balda-trastos { margin-right: calc(var(--balda) * .56); }
+.zocalo { position: relative; height: 62px; background: var(--canto-balda) 50% 0 / 60px 54px repeat-x; }
+.zocalo::after { content: ''; position: absolute; inset: 20px 0 0; background: linear-gradient(#d8ccb6 0 4px, var(--madera) 4px 28px, var(--oro) 28px 30px, var(--nieve) 30px 35px, #d8ccb6 35px); }
+
+.cachivache-busto { height: calc(var(--balda) * .78); }
+.cachivache-huevo { height: calc(var(--balda) * .52); }
+.cachivache-candelabro { height: calc(var(--balda) * .66); }
+.cachivache-reloj { height: calc(var(--balda) * .56); }
+.cachivache-globo { height: calc(var(--balda) * .58); }
+.cachivache-escalera { position: absolute; right: calc(var(--lado) + 12px); bottom: -62px; z-index: 4; height: calc(var(--balda) + 124px); filter: drop-shadow(10px 4px 8px rgb(12 2 5 / .6)); }
+.huevo-boton { border-radius: 40px; }
+.huevo-boton:focus-visible { outline-color: var(--nieve); }
+.huevo-tapa { transform-origin: 12px 79px; transition: transform .8s var(--rebote); }
+.huevo-sorpresa { transform: translateY(30px); transition: transform .5s .1s var(--salida); }
+[aria-expanded="true"] .huevo-tapa { transform: rotate(-64deg); }
+[aria-expanded="true"] .huevo-sorpresa { transform: none; }
+
+/* ── Portadas: la sala de los cuadros ─────────────────────── */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(118px, 10.4vw, 160px), 1fr)); gap: clamp(30px, 3vw, 46px) clamp(20px, 2.2vw, 34px); align-items: end; padding: 78px calc(var(--lado) + 16px) 56px; }
+.galeria li { animation: cuelga .8s calc(var(--i) * 45ms) var(--salida) both; }
+.quieta .galeria li { animation: none; }
+@keyframes cuelga { from { transform: translateY(-30px); opacity: 0; } }
+.cuadro { display: block; color: #f3e4c6; text-decoration: none; text-align: center; }
+.cuadro-marco {
+  display: block; margin-bottom: 15px; padding: 5px; border: 9px solid; border-color: #edca80 #b98230 #8f6020 #dcae57; background: #3a1d0d; box-shadow: 0 0 0 1px #55350f, 0 22px 26px -12px rgb(8 1 3 / .95); transition: translate .45s var(--rebote);
+}
+.cuadro .portada { aspect-ratio: .66; }
+.cuadro b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 16px; line-height: 1.22; overflow-wrap: anywhere; text-wrap: balance; }
+.cuadro > span:not(.cuadro-marco) { display: block; margin-top: 4px; font-size: 14px; line-height: 1.3; color: #cfa58f; }
+.cuadro .nota { margin: 8px auto 0; color: var(--oro-claro); }
+.cuadro:hover .cuadro-marco { translate: 0 -8px; }
+.cuadro:focus-visible { outline: none; }
+.cuadro:focus-visible .cuadro-marco { outline: 3px solid var(--nieve); outline-offset: 3px; }
+
+/* ── Leyendo: el libro en su hornacina ────────────────────── */
+.hornacina { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(30px, 5vw, 92px); align-items: center; padding: 128px calc(var(--lado) + clamp(16px, 4vw, 70px)) 0; color: var(--hueso); }
+.hornacina + .hornacina { border-top: 17px solid var(--madera); }
+.hornacina-hueco { position: relative; display: flex; align-items: flex-end; justify-content: center; width: clamp(250px, 25vw, 350px); aspect-ratio: .8; padding-bottom: 22px; }
+.hornacina-arco { position: absolute; inset: 0 0 0; border: 11px solid; border-color: #edca80 #b98230 #8f6020 #dcae57; border-bottom: 0; border-radius: 999px 999px 0 0; background: radial-gradient(ellipse 74% 60% at 62% 66%, rgb(255 176 92 / .62), transparent 74%), #2a080f; box-shadow: 0 0 0 1px #55350f, inset 0 16px 26px rgb(8 1 3 / .8); }
+.hornacina-hueco::after { content: ''; position: absolute; left: -7%; right: -7%; bottom: 0; height: 22px; background: linear-gradient(var(--nieve) 0 5px, var(--oro) 5px 7px, var(--madera) 7px 17px, var(--oro-hondo) 17px); }
+.hornacina .copete { position: absolute; z-index: 1; left: 50%; top: -64px; width: 84%; height: auto; translate: -50% 0; }
+.hornacina .tomo { position: relative; --alto: clamp(210px, 21vw, 292px); --giro: -28deg; }
+.hornacina-hueco:hover .tomo, .hornacina-hueco:focus-visible .tomo { --giro: 0deg; }
+.hornacina-hueco:focus-visible { outline: 3px solid var(--nieve); outline-offset: 8px; }
+.hornacina .cachivache-vela { position: absolute; right: 9%; bottom: 22px; height: 27%; }
+.hornacina-texto { padding-bottom: 40px; }
+.hornacina-texto .titulo { font-size: clamp(36px, 4.8vw, 74px); }
+.hornacina-texto p + p { margin-top: 12px; color: #dcc3b0; }
+.mueble .sala-fondo .acciones { margin-top: 26px; }
+.mueble .sala-fondo .btn:focus-visible { outline-color: var(--nieve); }
+.mueble .sala-fondo .btn:hover { background: var(--nieve); color: var(--negro); }
+.mueble .sala-fondo .btn.hueco { color: var(--nieve); box-shadow: inset 0 0 0 2px var(--nieve); }
+.mueble .sala-fondo .btn.hueco:hover { color: var(--negro); }
+
+/* ── Cuando todavía no hay libros ─────────────────────────── */
+.mueble .vitrina { --balda: clamp(250px, 38vh, 350px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 2.4vw, 44px); align-items: end; }
+.vitrina-lado { display: flex; align-items: flex-end; gap: clamp(14px, 1.7vw, 30px); }
+.vitrina .cachivache-escalera { position: static; height: calc(var(--balda) * .98); filter: none; }
+.vitrina-texto { align-self: center; padding-top: 34px; color: var(--hueso); text-align: center; }
+.vitrina-texto .titulo { font-size: clamp(30px, 3.1vw, 48px); }
+.vitrina-texto .entradilla { margin-inline: auto; max-width: 34ch; font-size: clamp(17px, 1.3vw, 20px); color: #dcc3b0; }
+.vitrina-texto .acciones { justify-content: center; }
+
+/* ── Suelo de marquetería ─────────────────────────────────── */
+.parque { position: relative; z-index: 0; height: var(--suelo); margin-top: -2px; overflow: hidden; perspective: 900px; background: #6b3722; }
+.parque::before { content: ''; position: absolute; left: -60%; right: -60%; top: 0; height: 1200px; transform-origin: 50% 0; transform: rotateX(74deg); background: var(--parque) 50% 0 / 64px 64px; }
+.parque::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(rgb(20 5 6 / .82), rgb(20 5 6 / .1) 44%, rgb(20 5 6 / .28)), radial-gradient(ellipse 44% 90% at 50% 66%, rgb(255 206 130 / calc(.1 + .42 * var(--llama))), transparent 74%);
+}
+
+@media (max-width: 1180px) {
+  .salon { grid-template-columns: minmax(0, 1.15fr) auto; }
+  .salon-puerta { display: none; }
+  .friso-cartela { visibility: hidden; }
+}
+@media (max-width: 999px) {
+  .palacio { --alto-cornisa: 38px; --pilar: 30px; --borde: 0px; --dentro: 40px; --suelo: 110px; }
+  .salon { display: block; height: auto; min-height: 262px; padding-block: 24px 14px; }
+  .salon-titulo { width: 54%; }
+  .salon-nota { margin-top: 16px; font-size: 16px; max-width: none; }
+  .salon .pestanas { gap: 0 16px; padding-top: 12px; }
+  .salon .pestanas a { font-size: 22px; }
+  .salon-arana { position: absolute; right: -6px; top: -1px; height: 138px; z-index: -1; }
+  .mueble { margin: 0 23px; }
+  .friso { flex-wrap: wrap; gap: 8px; min-height: 60px; padding: 15px 14px 10px; }
+  .friso::before { display: none; }
+  .friso .orden { flex: 1 1 44%; min-width: 0; }
+  .friso .orden select { width: 100%; padding-inline: 12px 25px; background-position: right 10px center; background-size: 11px; font-size: 14.5px; text-overflow: ellipsis; }
+  .friso .mirar { flex: 1 1 100%; margin: 0; }
+  .friso .mirar button { flex: 1; text-align: center; }
+  .friso-cartela { display: none; }
+  .mueble .balda, .galeria, .hornacina { --lado: 6px; }
+  .mueble .balda { height: calc(var(--balda) + 62px); }
+  .mueble .balda-mes b { font-size: 18px; }
+  .mueble .balda-trastos { gap: 10px; margin-left: 10px; }
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; padding: 66px 16px 40px; }
+  .hornacina { grid-template-columns: 1fr; justify-items: center; gap: 26px; padding: 116px 18px 0; text-align: center; }
+  .hornacina-hueco { width: min(250px, 78%); }
+  .hornacina .tomo { --alto: 204px; }
+  .hornacina .entradilla { margin-inline: auto; }
+  .hornacina .acciones { justify-content: center; }
+  .mueble .vitrina { height: auto; grid-template-columns: 1fr 1fr; gap: 26px 10px; padding-top: 62px; --balda: 190px; }
+  .vitrina-texto { grid-column: 1 / -1; order: -1; padding: 0 12px; }
+  .vitrina-lado { justify-content: center; gap: 10px; }
+  .vitrina-lado .cachivache-candelabro { display: none; }
+}
+
+/* Por dónde vas: el hilo de oro llega hasta tu página. */
+.marcapaginas { position: relative; display: inline-flex; align-items: baseline; gap: 9px; margin-top: 18px; padding-bottom: 12px; font-size: 18px; }
+.marcapaginas input { width: 84px; padding: 4px 6px 6px; border: 0; border-bottom: 2px solid var(--oro); background: none; color: var(--oro-claro); font-size: 26px; font-weight: 500; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.marcapaginas input::-webkit-inner-spin-button { display: none; }
+.marcapaginas input:focus-visible { outline: 3px solid var(--nieve); outline-offset: 2px; }
+.marcapaginas i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 253 248 / .18); }
+.marcapaginas i::after { content: ''; position: absolute; inset: 0; width: calc(var(--leido) * 100%); background: var(--pan-de-oro); transition: width .7s var(--salida); }

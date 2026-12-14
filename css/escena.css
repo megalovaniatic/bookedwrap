@@ -1,0 +1,48 @@
+/* Lo que se ve por la ventana: una noche blanca sobre el Kremlin, en negro, rojo y hueso. */
+.vista { overflow: hidden; background: linear-gradient(180deg, #140b0c 0%, #33211f 20%, #7b6660 42%, #c0b0a2 62%, #ebe2d5 76%, #fffdf8 92%); }
+.kremlin { position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; overflow: visible; }
+.luna { fill: #fffaf0; }
+.luna-halo { fill: url(#halo-luna); }
+.lejos { fill: #988a7e; opacity: .6; }
+.medio { opacity: .92; }
+.medio .claro { fill: #b3a597; }
+.medio .muro { fill: #8d4a45; }
+.medio .cupula, .medio .tejado { fill: #6b443f; }
+.medio .piedra { fill: #d4c8ba; }
+.cerca .muro { fill: #a8061f; }
+.cerca .piedra { fill: #f3eee4; }
+.cerca .tejado { fill: #25090d; }
+.cerca .cupula { fill: #d90429; }
+.sombra, .cruz, .esfera { fill: #140b0c; }
+.cruz { opacity: .85; }
+.franja { fill: #f8f0e4; }
+.luz { fill: var(--luz); }
+.medio .luz { fill: #f5dfc0; opacity: .8; }
+.nieve-tejado { fill: #fffdf8; opacity: .9; }
+.esfera-luz { fill: #fff6e6; }
+.marca-hora { stroke: #140b0c; stroke-width: 1.6; }
+.aguja { stroke: #140b0c; stroke-width: 3.6; stroke-linecap: round; }
+.aguja.fina { stroke-width: 2.2; }
+.estrella { fill: #ff1f3d; }
+.halo { fill: url(#halo-estrella); animation: late 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes late { 50% { scale: 1.3; opacity: .55; } }
+.bruma { fill: url(#bruma); }
+.nieve-lejos { fill: #eae1d4; }
+.nieve-cerca { fill: #fffdf8; }
+.nieve { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ventanal-marco { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
+.marco { fill: none; stroke: var(--negro); stroke-width: 9; }
+.barrotes { fill: none; stroke: var(--negro); stroke-width: 3; }
+
+/* El mismo paisaje recortado en papel negro, para el pie de la web. */
+.recortable .luna, .recortable .luna-halo, .recortable .halo, .recortable .bruma, .recortable .nieve-tejado, .recortable .lejos { display: none; }
+.recortable .medio { opacity: 1; }
+.recortable .medio :is(.claro, .muro, .cupula, .tejado, .piedra) { fill: #c9bda9; }
+.recortable .medio .luz { fill: var(--muro); opacity: 1; }
+.recortable .cerca :is(.muro, .cupula, .tejado, .cruz, .esfera) { fill: var(--negro); opacity: 1; }
+.recortable .cerca :is(.piedra, .franja) { fill: #3b2c2a; }
+.recortable .cerca .luz, .recortable .sombra { fill: var(--rojo); }
+.recortable .esfera-luz { fill: var(--muro); }
+.recortable .estrella { fill: var(--rojo); }
+.recortable .nieve-lejos { fill: var(--negro); }
+.recortable .nieve-cerca { fill: var(--nieve); }
